@@ -39,7 +39,7 @@ export default function Podcast() {
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {episodes.map((episode) => (
             <a href={episode.url} key={episode.title} target="_blank" rel="noopener noreferrer" className="block group">
-              <Card className="overflow-hidden h-full transition-all border-border/50 group-hover:border-accent group-hover:scale-[1.02]">
+              <Card className="overflow-hidden h-full transition-all bg-transparent border-[hsl(var(--vitreous-white)/0.3)] group-hover:border-accent group-hover:scale-[1.02]">
                 <CardContent className="p-0">
                   <div className="relative aspect-video">
                     <Image

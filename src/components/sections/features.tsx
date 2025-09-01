@@ -36,7 +36,7 @@ export default function Features() {
         </div>
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
           {features.map((feature, index) => (
-            <Card key={index} className="bg-card/50 hover:bg-card transition-colors border-border/50 hover:border-accent">
+            <Card key={index} className="bg-transparent hover:bg-[hsl(var(--vitreous-white)/0.2)] transition-colors border-[hsl(var(--vitreous-white)/0.3)] hover:border-accent">
               <CardHeader>
                 <div className="mb-4">{feature.icon}</div>
                 <CardTitle className="font-headline">{feature.title}</CardTitle>

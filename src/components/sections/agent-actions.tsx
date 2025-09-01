@@ -87,7 +87,7 @@ export default function AgentActions() {
 
             <div className="w-full md:w-2/3">
               <h3 className="font-headline text-lg font-semibold mb-4">Result</h3>
-              <div className="rounded-lg border bg-background font-mono text-sm p-4 h-80 overflow-auto">
+              <div className="rounded-lg border bg-background/80 font-mono text-sm p-4 h-80 overflow-auto backdrop-blur-sm">
                 <div className="flex items-center gap-2 text-muted-foreground mb-4">
                   <Terminal className="w-4 h-4" />
                   <span>ACTION_OUTPUT</span>
