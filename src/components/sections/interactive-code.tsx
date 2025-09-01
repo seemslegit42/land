@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import { Terminal } from 'lucide-react';
 
 const codeLines = [
   { text: "import { AEVON } from '@aevon/sdk';", type: "import" },
@@ -22,6 +23,8 @@ const codeLines = [
 ];
 
 const CodeLine = ({ text, type, isActive, isFinished }: { text: string; type: string; isActive: boolean; isFinished: boolean }) => {
+  const lineIndex = codeLines.findIndex(l => l.text === text && l.type === type);
+  
   return (
     <div
       className={cn(
@@ -37,7 +40,7 @@ const CodeLine = ({ text, type, isActive, isFinished }: { text: string; type: st
         }
       )}
     >
-        <span className="text-gray-500 mr-4 select-none">{String(codeLines.findIndex(l => l.text === text) + 1).padStart(2, ' ')}</span>
+        <span className="text-gray-500 mr-4 select-none">{String(lineIndex + 1).padStart(2, ' ')}</span>
         {text}
     </div>
   );
@@ -55,6 +58,24 @@ export default function InteractiveCode() {
   }, []);
   
   return (
-    <div className="absolute inset-0 bg-grid-pattern opacity-20" />
+    <div className="rounded-lg border border-[hsl(var(--vitreous-white)/0.3)] bg-[hsl(var(--vitreous-white)/0.1)] backdrop-blur-xl shadow-[0_8px_32px_0_hsl(var(--obsidian-black)/0.1)] w-full h-full font-mono text-sm">
+        <div className="flex items-center gap-2 p-3 border-b border-[hsl(var(--vitreous-white)/0.3)]">
+            <div className="w-3 h-3 rounded-full bg-red-500"></div>
+            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div className="w-3 h-3 rounded-full bg-green-500"></div>
+            <div className="ml-auto text-muted-foreground/50 text-xs">/usr/bin/aevon</div>
+        </div>
+        <div className="p-4">
+        {codeLines.map((line, index) => (
+          <CodeLine
+            key={index}
+            text={line.text}
+            type={line.type}
+            isActive={index === activeIndex}
+            isFinished={false} 
+          />
+        ))}
+        </div>
+    </div>
   );
 }
