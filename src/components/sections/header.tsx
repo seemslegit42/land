@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
+import { SidebarTrigger, useSidebar } from '../ui/sidebar';
 
 const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => {
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -27,7 +28,9 @@ const NavLink = ({ href, children }: { href: string; children: React.ReactNode }
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const isCorporatePage = pathname === '/';
+  const { isMobile } = useSidebar();
+  
+  const isCorporatePage = pathname === '/corporate';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,11 +48,15 @@ export default function Header() {
       )}
     >
       <div className="container flex h-16 items-center justify-between">
-        <Link href={isCorporatePage ? "#hero" : "/"} className="flex items-center gap-2">
-          <span className="font-display text-2xl font-bold text-primary-foreground">
-            ΛΞVON
-          </span>
-        </Link>
+        <div className="flex items-center gap-2">
+            {isMobile && <SidebarTrigger />}
+            <Link href={isCorporatePage ? "#hero" : "/"} className="flex items-center gap-2">
+            <span className="font-display text-2xl font-bold text-primary-foreground">
+                ΛΞVON
+            </span>
+            </Link>
+        </div>
+        
         {isCorporatePage ? (
           <nav className="hidden md:flex items-center space-x-6">
             <NavLink href="#doctrine">Doctrine</NavLink>
@@ -61,14 +68,13 @@ export default function Header() {
             <NavLink href="#features">Features</NavLink>
             <NavLink href="#podcast">Podcast</NavLink>
             <NavLink href="#ai-agent">AI Agent</NavLink>
-            <NavLink href="#vision">Vision</NavLink>
-            <NavLink href="#stewardship">Stewardship</NavLink>
+            <NavLink href="#governance">Governance</NavLink>
           </nav>
         )}
         <Button asChild>
-          <a href={isCorporatePage ? '#invitation' : '#contact'}>
-             {isCorporatePage ? 'Invest' : 'Get Early Access'}
-          </a>
+          <Link href={isCorporatePage ? '#invitation' : '/corporate'}>
+             {isCorporatePage ? 'Invest' : 'Corporate'}
+          </Link>
         </Button>
       </div>
     </header>

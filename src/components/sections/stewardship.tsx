@@ -20,34 +20,34 @@ const GovernanceMoatIcon = () => (
 
 export default function Stewardship() {
   return (
-    <section id="stewardship" className="py-20 sm:py-32 border-t border-border/40">
+    <section id="governance" className="py-20 sm:py-32 border-t border-border/40">
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
-            <h2 className="font-headline text-4xl font-bold tracking-tight">Built on a Foundation of Trust</h2>
+            <h2 className="font-headline text-4xl font-bold tracking-tight">A System Bound by Vow</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              ΛΞVON is structured under a steward-ownership model, legally binding it to its mission and protecting it from speculative interests.
+              ΛΞVON is structured under a steward-ownership model, legally binding it to its mission and protecting it from speculative interests. This is our Governance Moat™.
             </p>
             <div className="mt-8 space-y-6">
               <div className="flex gap-4">
-                <ShieldCheck className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                <Users className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-headline font-semibold">Purpose-Locked</h3>
-                  <p className="text-muted-foreground">The "veto share" held by the steward foundation ensures ΛΞVON can never be sold or stray from its core purpose.</p>
+                  <h3 className="font-headline font-semibold">Self-Governance</h3>
+                  <p className="text-muted-foreground">Control is locked with active stewards, not sold as personal property.</p>
                 </div>
               </div>
               <div className="flex gap-4">
-                <Users className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                <TrendingUp className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-headline font-semibold">Stakeholder-Governed</h3>
-                  <p className="text-muted-foreground">Control is held by people directly involved with the mission, not outside investors seeking short-term returns.</p>
+                  <h3 className="font-headline font-semibold">Purpose-Driven Profit</h3>
+                  <p className="text-muted-foreground">Profits are reinvested to serve the mission, not extracted by shareholders.</p>
                 </div>
               </div>
                <div className="flex gap-4">
-                <TrendingUp className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
+                <ShieldCheck className="w-8 h-8 text-accent flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-headline font-semibold">Profits Serve Purpose</h3>
-                  <p className="text-muted-foreground">All profits are reinvested into the ecosystem, funding R&D and ensuring long-term sustainability and growth.</p>
+                  <h3 className="font-headline font-semibold">The Asset-Lock</h3>
+                  <p className="text-muted-foreground">The company is legally protected from a speculative, extractive sale.</p>
                 </div>
               </div>
             </div>

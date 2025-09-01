@@ -10,7 +10,7 @@ const features = [
   {
     icon: <Repeat className="w-8 h-8 text-accent" />,
     title: 'The B.E.E.P.™: The End of the Interface',
-    description: 'The Behavioral Event & Execution Processor™ is not an interface; it is a direct conduit from intention to execution. It is the end of clicking, menus, and searching—a direct line to the will of the machine, making The Silence of True Automation™ manifest.',
+    description: "It is not an interface; it is a direct conduit from intention to execution. It is the end of clicking, menus, and searching—a direct line to the will of the machine, making The Silence of True Automation™ manifest. The B.E.E.P.™ is the living, adapting brain of the OS. It observes, learns, and optimizes, constantly evolving to serve your will with greater precision and foresight.",
   },
   {
     icon: <GitBranch className="w-8 h-8 text-accent" />,
@@ -19,8 +19,8 @@ const features = [
   },
   {
     icon: <ShieldCheck className="w-8 h-8 text-accent" />,
-    title: 'Steward-Owned Governance',
-    description: 'A System Bound by Vow.™ Our steward-ownership model is a legal and moral guarantee. The OS is locked to its purpose, forever immune to the extractive pressures of investors who do not share the mission.',
+    title: 'A System Bound by Vow.™',
+    description: 'Our steward-ownership model is a legal and moral guarantee. The OS is locked to its purpose, forever immune to the extractive pressures of investors who do not share the mission.',
   },
 ];
 
@@ -36,7 +36,7 @@ export default function Features() {
         </div>
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
           {features.map((feature, index) => (
-            <Card key={index} className="bg-transparent hover:bg-[hsl(var(--vitreous-white)/0.2)] transition-colors border-[hsl(var(--vitreous-white)/0.3)] hover:border-accent">
+            <Card key={index} className="bg-transparent hover:bg-card/80 transition-colors border-card hover:border-accent">
               <CardHeader>
                 <div className="mb-4">{feature.icon}</div>
                 <CardTitle className="font-headline">{feature.title}</CardTitle>
