@@ -42,7 +42,6 @@ export default function CorporatePage() {
         
         {/* The Threshold (Hero Section) */}
         <section id="hero" className="relative h-screen flex items-center justify-center text-center overflow-hidden">
-           <div className="absolute inset-0 bg-grid-pattern opacity-30"></div>
            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background"></div>
             <div className="relative z-10 p-4">
                 <div className="flex justify-center items-center mb-6">
@@ -199,5 +198,3 @@ export default function CorporatePage() {
     </div>
   );
 }
-
-    
