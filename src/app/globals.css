@@ -27,6 +27,8 @@
     --imperial-purple: 279 85% 36%;
     --patina-green: 157 49% 48%;
     --roman-aqua: 177 66% 42%;
+    --obsidian-black: 245 36% 5%;
+    --vitreous-white: 210 40% 98%;
   }
   .dark {
     --background: 245 36% 9%;
@@ -48,14 +50,6 @@
     --border: 225 13% 20%;
     --input: 225 13% 20%;
     --ring: 177 66% 42%;
-    --sidebar-background: 245 36% 9%;
-    --sidebar-foreground: 150 100% 98%;
-    --sidebar-primary: 279 85% 36%;
-    --sidebar-primary-foreground: 150 100% 98%;
-    --sidebar-accent: 177 66% 42%;
-    --sidebar-accent-foreground: 150 100% 98%;
-    --sidebar-border: 225 13% 20%;
-    --sidebar-ring: 177 66% 42%;
   }
 }
 
@@ -78,7 +72,7 @@
     opacity: 0;
   }
   .iridescent-aurora {
-    background: linear-gradient(-45deg, hsl(var(--imperial-purple)), hsl(var(--patina-green)), hsl(var(--roman-aqua)), hsl(var(--imperial-purple)));
+    background: linear-gradient(-45deg, hsl(var(--imperial-purple)), hsl(var(--patina-green)), hsl(var(--roman-aqua)), hsl(var(--obsidian-black)));
     background-size: 400% 400%;
     animation: gradient 15s ease infinite;
   }
