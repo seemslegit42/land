@@ -6,8 +6,8 @@
   :root {
     --background: 245 36% 9%;
     --foreground: 150 100% 98%;
-    --card: 150 100% 98%;
-    --card-foreground: 245 36% 9%;
+    --card: 245 36% 12%;
+    --card-foreground: 150 100% 98%;
     --popover: 245 36% 9%;
     --popover-foreground: 150 100% 98%;
     --primary: 279 85% 36%;
@@ -31,8 +31,8 @@
   .dark {
     --background: 245 36% 9%;
     --foreground: 150 100% 98%;
-    --card: 150 100% 98%;
-    --card-foreground: 245 36% 9%;
+    --card: 245 36% 12%;
+    --card-foreground: 150 100% 98%;
     --popover: 245 36% 9%;
     --popover-foreground: 150 100% 98%;
     --primary: 279 85% 36%;

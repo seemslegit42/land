@@ -11,7 +11,7 @@ import { ShieldCheck, Users, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
 
 const Section = ({ id, className, children }: { id: string, className?: string, children: React.ReactNode }) => (
-  <section id={id} className={`py-20 sm:py-32 border-t border-border/40 ${className}`}>
+  <section id={id} className={`py-20 sm:py-32 ${className}`}>
     <div className="container max-w-4xl mx-auto">
       {children}
     </div>
@@ -35,14 +35,14 @@ const TrinityPillar = ({ title, description }: { title: string, description: str
 
 export default function CorporatePage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
+    <div className="flex flex-col min-h-screen bg-background/80 text-foreground">
       <Header />
       <main className="flex-grow">
         
         {/* The Threshold (Hero Section) */}
-        <section id="hero" className="relative h-screen flex items-center justify-center text-center overflow-hidden border-b border-border/40">
+        <section id="hero" className="relative h-screen flex items-center justify-center text-center overflow-hidden">
            <div className="absolute inset-0 bg-grid-pattern opacity-30"></div>
-           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background"></div>
+           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background"></div>
             <div className="relative z-10 p-4">
                 <div className="flex justify-center items-center mb-6">
                   <svg viewBox="0 0 100 100" className="w-24 h-24 text-accent" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -89,7 +89,7 @@ export default function CorporatePage() {
         </Section>
 
         {/* The Arsenal (Ventures & Divisions) */}
-        <Section id="arsenal" className="bg-secondary">
+        <Section id="arsenal">
           <SectionTitle>The Arsenal</SectionTitle>
            <Tabs defaultValue="os" className="mt-12 w-full">
             <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-3 md:grid-cols-6">
@@ -101,7 +101,7 @@ export default function CorporatePage() {
               <TabsTrigger value="docuhaul">DocuHaul</TabsTrigger>
             </TabsList>
             <TabsContent value="os" className="mt-8">
-              <Card className="bg-transparent border-border/60">
+              <Card>
                 <CardHeader className="text-center">
                   <CardTitle className="font-headline">The Agentic Arsenal: The Silence of True Automation.™</CardTitle>
                   <CardDescription className="max-w-2xl mx-auto">
@@ -116,7 +116,7 @@ export default function CorporatePage() {
               </Card>
             </TabsContent>
             <TabsContent value="energy" className="mt-8">
-              <Card className="bg-transparent border-border/60">
+              <Card>
                 <CardHeader className="text-center">
                   <CardTitle className="font-headline">The Symbiotic Moat: Sovereignty Forged from Liability.</CardTitle>
                   <CardDescription className="max-w-2xl mx-auto">
@@ -129,7 +129,7 @@ export default function CorporatePage() {
               </Card>
             </TabsContent>
             <TabsContent value="infra" className="mt-8">
-              <Card className="bg-transparent border-border/60">
+              <Card>
                 <CardHeader className="text-center">
                   <CardTitle className="font-headline">The Genesis Node: The Doctrine, Made Manifest.</CardTitle>
                   <CardDescription className="max-w-2xl mx-auto">
@@ -142,7 +142,7 @@ export default function CorporatePage() {
               </Card>
             </TabsContent>
             <TabsContent value="cloutgoblin" className="mt-8">
-              <Card className="bg-transparent border-border/60">
+              <Card>
                 <CardHeader className="text-center">
                   <CardTitle className="font-headline">CloutGoblin™: The Marketing Engine</CardTitle>
                   <CardDescription className="max-w-2xl mx-auto">
@@ -155,7 +155,7 @@ export default function CorporatePage() {
               </Card>
             </TabsContent>
             <TabsContent value="commandcauldron" className="mt-8">
-              <Card className="bg-transparent border-border/60">
+              <Card>
                 <CardHeader className="text-center">
                   <CardTitle className="font-headline">Command & Cauldron™: The Offensive Security Platform</CardTitle>
                   <CardDescription className="max-w-2xl mx-auto">
@@ -168,7 +168,7 @@ export default function CorporatePage() {
               </Card>
             </TabsContent>
             <TabsContent value="docuhaul" className="mt-8">
-              <Card className="bg-transparent border-border/60">
+              <Card>
                 <CardHeader className="text-center">
                   <CardTitle className="font-headline">DocuHaul: The First Full-Stack App</CardTitle>
                   <CardDescription className="max-w-2xl mx-auto">
@@ -188,7 +188,7 @@ export default function CorporatePage() {
           <SectionTitle>A System Bound by Purpose</SectionTitle>
           <SectionParagraph>The Steward-Ownership model is our Governance Moat™. It legally and philosophically protects the long-term mission and, by extension, our partners' capital.</SectionParagraph>
            <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-              <Card className="border-accent/50 bg-transparent text-center">
+              <Card className="text-center">
                 <CardHeader>
                   <div className="flex justify-center mb-4"><Users className="w-10 h-10 text-accent" /></div>
                   <CardTitle className="font-headline text-xl">Self-Governance</CardTitle>
@@ -197,7 +197,7 @@ export default function CorporatePage() {
                   <p className="text-muted-foreground">Control is locked with active stewards, not sold as personal property.</p>
                 </CardContent>
               </Card>
-              <Card className="border-accent/50 bg-transparent text-center">
+              <Card className="text-center">
                 <CardHeader>
                   <div className="flex justify-center mb-4"><TrendingUp className="w-10 h-10 text-accent" /></div>
                   <CardTitle className="font-headline text-xl">Purpose-Driven Profit</CardTitle>
@@ -206,7 +206,7 @@ export default function CorporatePage() {
                    <p className="text-muted-foreground">Profits are reinvested to serve the mission, not extracted by shareholders.</p>
                 </CardContent>
               </Card>
-              <Card className="border-accent/50 bg-transparent text-center">
+              <Card className="text-center">
                 <CardHeader>
                   <div className="flex justify-center mb-4"><ShieldCheck className="w-10 h-10 text-accent" /></div>
                   <CardTitle className="font-headline text-xl">The Asset-Lock</CardTitle>
@@ -219,7 +219,7 @@ export default function CorporatePage() {
         </Section>
         
         {/* The Invitation (Call to Action) */}
-        <Section id="invitation" className="bg-secondary">
+        <Section id="invitation">
           <SectionTitle>Invest in a Sovereign Future</SectionTitle>
           <SectionParagraph>
             An investment in ΛΞVON is a partnership in building a new, more resilient economic paradigm.

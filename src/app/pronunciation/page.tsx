@@ -45,13 +45,13 @@ export default function PronunciationPage() {
     };
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
+    <div className="flex flex-col min-h-screen bg-background/80 text-foreground">
       <Header />
       <main className="flex-grow">
           {/* Hero */}
-         <section id="hero" className="relative text-center py-24 sm:py-32 border-b border-border/40">
+         <section id="hero" className="relative text-center py-24 sm:py-32">
            <div className="absolute inset-0 bg-grid-pattern opacity-30"></div>
-           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background"></div>
+           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background"></div>
             <div className="relative z-10 p-4 container max-w-4xl mx-auto">
                 <p className="text-sm font-bold text-accent uppercase tracking-widest">Hieroglyphs Decoded</p>
                 <h1 className="font-display text-5xl md:text-7xl font-black tracking-tighter mt-4">Pronouncing ΛΞVON</h1>
@@ -64,7 +64,7 @@ export default function PronunciationPage() {
             <SectionTitle>The Codex of Speech</SectionTitle>
             <SectionParagraph>Our name uses Greek letters to create a unique, futuristic identity. Here is the correct pronunciation.</SectionParagraph>
             <div className="mt-16 grid md:grid-cols-3 gap-8 text-center">
-                <Card className="bg-transparent border-border/40">
+                <Card>
                     <CardHeader>
                         <CardTitle className="font-display text-5xl text-accent">Λ</CardTitle>
                         <CardDescription className="font-headline text-2xl mt-2">Lambda</CardDescription>
@@ -73,7 +73,7 @@ export default function PronunciationPage() {
                         <p className="text-lg text-muted-foreground">"LAM-duh"</p>
                     </CardContent>
                 </Card>
-                 <Card className="bg-transparent border-border/40">
+                 <Card>
                     <CardHeader>
                         <CardTitle className="font-display text-5xl text-accent">Ξ</CardTitle>
                         <CardDescription className="font-headline text-2xl mt-2">Xi</CardDescription>
@@ -82,7 +82,7 @@ export default function PronunciationPage() {
                         <p className="text-lg text-muted-foreground">"ZAI" <span className="text-sm">(rhymes with "sigh")</span></p>
                     </CardContent>
                 </Card>
-                 <Card className="bg-transparent border-border/40">
+                 <Card>
                     <CardHeader>
                         <CardTitle className="font-display text-5xl text-accent">VON</CardTitle>
                         <CardDescription className="font-headline text-2xl mt-2">Von</CardDescription>
@@ -102,10 +102,10 @@ export default function PronunciationPage() {
             </div>
         </Section>
         
-        <Separator />
+        <Separator className="bg-white/10" />
 
         {/* The Sigil */}
-        <Section id="sigil" className="bg-secondary">
+        <Section id="sigil">
             <SectionTitle>The Sigil: Deconstructing the ΛΞVON Logo</SectionTitle>
             <SectionParagraph>
                 Our logo is not an arbitrary symbol; it is the visual codification of our entire manifesto. We chose the Greek letter Ξ (Xi) for its stark, architectural form—three powerful, horizontal bars that serve as a constant reminder of the three pillars upon which our philosophy is built.
@@ -133,7 +133,7 @@ export default function PronunciationPage() {
                  </div>
             </div>
             <div className="mt-16 space-y-12">
-                <Card className="bg-transparent border-accent/30 text-center md:text-left">
+                <Card>
                     <CardHeader className="md:flex-row md:items-center gap-6">
                         <div className="md:w-1/4">
                             <h3 className="font-display text-accent text-3xl font-bold">The Top Bar:</h3>
@@ -144,7 +144,7 @@ export default function PronunciationPage() {
                         </CardDescription>
                     </CardHeader>
                 </Card>
-                <Card className="bg-transparent border-accent/30 text-center md:text-left">
+                <Card>
                     <CardHeader className="md:flex-row md:items-center gap-6">
                          <div className="md:w-1/4">
                             <h3 className="font-display text-accent text-3xl font-bold">The Middle Bar:</h3>
@@ -155,7 +155,7 @@ export default function PronunciationPage() {
                         </CardDescription>
                     </CardHeader>
                 </Card>
-                <Card className="bg-transparent border-accent/30 text-center md:text-left">
+                <Card>
                     <CardHeader className="md:flex-row md:items-center gap-6">
                          <div className="md:w-1/4">
                             <h3 className="font-display text-accent text-3xl font-bold">The Bottom Bar:</h3>
@@ -168,7 +168,7 @@ export default function PronunciationPage() {
                 </Card>
             </div>
              <div className="mt-16 text-center">
-                 <Card className="max-w-3xl mx-auto bg-background/50 border-accent/50">
+                 <Card className="max-w-3xl mx-auto">
                      <CardContent className="p-6">
                         <p className="text-primary-foreground font-semibold text-xl">When you see the Ξ logo, you are seeing the entire ΛΞVON doctrine compressed into a single, unholy sigil. It is a visual spell that invokes the lineage of computing itself, binding philosophy (Lambda), physics (Xi), and computer science (Von Neumann) into one indivisible symbol. It is, quite literally, "The Function, the Unknown, the Machine."</p>
                      </CardContent>
