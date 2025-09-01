@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Terminal } from 'lucide-react';
+import { Terminal, Loader2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const actions = {
   marketing: {
@@ -50,11 +51,29 @@ type ActionKey = keyof typeof actions;
 
 export default function AgentActions() {
   const [selectedAction, setSelectedAction] = useState<ActionKey>('marketing');
+  const [isLoading, setIsLoading] = useState(false);
+  const [output, setOutput] = useState('');
   
   const handleValueChange = (value: string) => {
     if(value in actions) {
         setSelectedAction(value as ActionKey);
+        setOutput('');
     }
+  }
+  
+  const handleGenerate = () => {
+    setIsLoading(true);
+    setOutput('');
+    const resultText = actions[selectedAction].result;
+    let i = 0;
+    const interval = setInterval(() => {
+        setOutput(resultText.substring(0, i));
+        i++;
+        if(i > resultText.length) {
+            clearInterval(interval);
+            setIsLoading(false);
+        }
+    }, 10);
   }
 
   return (
@@ -68,32 +87,41 @@ export default function AgentActions() {
         </div>
 
         <div className="mt-12 max-w-4xl mx-auto">
-          <div className="flex flex-col md:flex-row gap-8">
-            <div className="w-full md:w-1/3">
-              <h3 className="font-headline text-lg font-semibold mb-4">Select an Action</h3>
-              <Select onValueChange={handleValueChange} defaultValue={selectedAction}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Choose an action..." />
-                </SelectTrigger>
-                <SelectContent>
-                  {Object.entries(actions).map(([key, { title }]) => (
-                    <SelectItem key={key} value={key}>
-                      {title}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+          <div className="grid md:grid-cols-3 gap-6 items-start">
+            <div className="md:col-span-1 space-y-4">
+               <div>
+                  <h3 className="font-headline text-lg font-semibold mb-2">1. Select an Action</h3>
+                  <Select onValueChange={handleValueChange} defaultValue={selectedAction}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Choose an action..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {Object.entries(actions).map(([key, { title }]) => (
+                        <SelectItem key={key} value={key}>
+                          {title}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+               </div>
+                <div>
+                    <h3 className="font-headline text-lg font-semibold mb-2">2. Execute</h3>
+                    <Button onClick={handleGenerate} disabled={isLoading} className="w-full">
+                        {isLoading ? <Loader2 className="animate-spin" /> : "Generate Output"}
+                    </Button>
+                </div>
             </div>
 
-            <div className="w-full md:w-2/3">
-              <h3 className="font-headline text-lg font-semibold mb-4">Result</h3>
-              <div className="rounded-lg border bg-background/80 font-mono text-sm p-4 h-80 overflow-auto backdrop-blur-sm">
+            <div className="md:col-span-2">
+              <h3 className="font-headline text-lg font-semibold mb-2">Result</h3>
+              <div className="rounded-lg border bg-background/80 font-mono text-sm p-4 min-h-[18rem] overflow-auto backdrop-blur-sm">
                 <div className="flex items-center gap-2 text-muted-foreground mb-4">
                   <Terminal className="w-4 h-4" />
                   <span>ACTION_OUTPUT</span>
                 </div>
                 <pre className="whitespace-pre-wrap text-foreground">
-                  {actions[selectedAction].result}
+                  {output}
+                  {isLoading && <span className="animate-ping">▋</span>}
                 </pre>
               </div>
             </div>
