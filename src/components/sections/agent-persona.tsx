@@ -97,7 +97,7 @@ export default function AgentPersona() {
 
         {persona && (
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="border-accent/50 bg-transparent">
+            <Card className="border-accent/50 bg-transparent animate-fade-in-up">
               <CardHeader className="flex-row items-center gap-4 space-y-0">
                 <Cpu className="w-8 h-8 text-accent" />
                 <CardTitle>Model</CardTitle>
@@ -106,7 +106,7 @@ export default function AgentPersona() {
                 <p>{persona.model}</p>
               </CardContent>
             </Card>
-            <Card className="border-accent/50 bg-transparent">
+            <Card className="border-accent/50 bg-transparent animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
               <CardHeader className="flex-row items-center gap-4 space-y-0">
                 <BrainCircuit className="w-8 h-8 text-accent" />
                 <CardTitle>Memory</CardTitle>
@@ -115,7 +115,7 @@ export default function AgentPersona() {
                 <p>{persona.memory}</p>
               </CardContent>
             </Card>
-            <Card className="border-accent/50 bg-transparent">
+            <Card className="border-accent/50 bg-transparent animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
               <CardHeader className="flex-row items-center gap-4 space-y-0">
                 <Wrench className="w-8 h-8 text-accent" />
                 <CardTitle>Tools</CardTitle>
