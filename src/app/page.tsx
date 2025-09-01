@@ -12,16 +12,10 @@ import AgentPersona from '@/components/sections/agent-persona';
 import Founder from '@/components/sections/founder';
 import Stewardship from '@/components/sections/stewardship';
 import Contact from '@/components/sections/contact';
-import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 
 export default function Home() {
   return (
-    <SidebarProvider>
       <div className="flex flex-col min-h-screen bg-background/80 text-foreground">
-        <Sidebar>
-          {/* Sidebar content can be added here */}
-        </Sidebar>
-        <SidebarInset>
           <Header />
           <main className="flex-grow">
             <Hero />
@@ -34,8 +28,6 @@ export default function Home() {
             <Contact />
           </main>
           <Footer />
-        </SidebarInset>
       </div>
-    </SidebarProvider>
   );
 }
