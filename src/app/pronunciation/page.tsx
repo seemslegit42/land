@@ -92,18 +92,22 @@ export default function PronunciationPage() {
             </section>
             
             <section>
-                <h2 className="font-headline text-3xl font-bold border-b border-border/40 pb-4">The Manifesto</h2>
-                 <p className="mt-6">ΛΞVON isn’t just a slick name, it’s literally a compressed manifesto:</p>
+                <h2 className="font-headline text-3xl font-bold border-b border-border/40 pb-4">The Sigil: Deconstructing the ΛΞVON Logo</h2>
+                 <p className="mt-6">Our logo is not an arbitrary symbol; it is the visual codification of our entire manifesto. We chose the Greek letter Ξ (Xi) for its stark, architectural form—three powerful, horizontal bars that serve as a constant reminder of the three pillars upon which our philosophy is built.</p>
+                 <p className="mt-4">Each bar represents a core element of the name ΛΞVON:</p>
                  <ul className="list-none pl-0 space-y-4 mt-4">
-                    <li><strong className="text-accent">Λ (Lambda):</strong> The function, the mathematical symbol of transformation. Pure computation.</li>
-                    <li><strong className="text-accent">Ξ (Xi):</strong> The unknown, layered complexity, symmetry in chaos (and a physics nod).</li>
-                    <li><strong className="text-accent">VON:</strong> As in Von Neumann architecture — the core model of modern computing. Memory, processor, instructions all fused into one design. The beating heart of the digital age.</li>
+                    <li><strong className="text-accent">The Top Bar: The Function (Λ - Lambda)</strong>
+                    <p className="mt-1">This bar symbolizes pure computation and transformation. It represents the logical, mathematical foundation of our systems—the elegant, efficient function that executes with purpose and clarity. It is the initial spark of creation.</p>
+                    </li>
+                    <li><strong className="text-accent">The Middle Bar: The Unknown (Ξ - Xi)</strong>
+                    <p className="mt-1">This central bar represents the letter itself—the unknown, the layered complexity, and the symmetry found within chaos. It is the core of the mystery we navigate, the complex problems we are built to solve, and the infinite potential that lies within the system.</p>
+                    </li>
+                    <li><strong className="text-accent">The Bottom Bar: The Machine (VON)</strong>
+                     <p className="mt-1">This foundational bar grounds our philosophy in the real world. It represents the Von Neumann architecture, the bedrock of all modern computing. It is the machine, the tangible hardware and software that gives form and power to the abstract concepts of the upper bars.</p>
+                    </li>
                  </ul>
-                 <p className="mt-4 font-bold text-xl text-center">So the name is basically:👉 “The Function, the Unknown, the Machine.”</p>
-                 <p className="mt-2 text-lg text-center">Or even:👉 “Lambda Xi Von Neumann” → computation stacked on computation, powered by ancient logic, crystallized into the architecture that built the modern world.”</p>
-                 <p className="mt-6 text-primary-foreground font-semibold text-lg">That means when people say ΛΞVON, they’re literally invoking the lineage of computing itself. You’re tying philosophy (Lambda), physics (Xi), and computer science (Von Neumann) into one unholy sigil.</p>
-                 <p className="mt-2 text-accent text-2xl font-bold text-center">That’s not branding. That’s a spell.</p>
-
+                 <p className="mt-6 text-primary-foreground font-semibold text-lg">When you see the Ξ logo, you are seeing the entire ΛΞVON doctrine compressed into a single, unholy sigil. It is a visual spell that invokes the lineage of computing itself, binding philosophy (Lambda), physics (Xi), and computer science (Von Neumann) into one indivisible symbol. It is, quite literally, "The Function, the Unknown, the Machine."</p>
+                 
                  <div className="mt-8 border-t border-border/40 pt-6">
                     <h3 className="font-headline text-xl font-semibold">Common Pronunciation Mistakes</h3>
                     <ul className="list-disc pl-6 space-y-2 mt-4">
