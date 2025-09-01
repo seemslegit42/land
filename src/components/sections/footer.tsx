@@ -8,6 +8,11 @@ export default function Footer() {
         <div className="text-center md:text-left">
           <p className="font-display text-lg font-bold">ΛΞVON</p>
           <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} AEVON Steward Foundation. All rights reserved.</p>
+          <p className="text-sm text-muted-foreground mt-1">
+            <Link href="/pronunciation" className="hover:text-primary-foreground transition-colors">
+                Pronunciation Guide
+            </Link>
+          </p>
         </div>
         <div className="flex items-center gap-4">
             <Link href="#" aria-label="Twitter"><Twitter className="w-5 h-5 text-muted-foreground hover:text-primary-foreground transition-colors" /></Link>
