@@ -11,7 +11,7 @@ const episodes = [
     url: '#',
   },
   {
-    title: 'Episode 02: Steward Ownership & The Governance Moat',
+    title: 'Episode 02: Steward Ownership & The Governance Moat™',
     platform: 'YouTube',
     imageUrl: 'https://picsum.photos/600/400',
     dataAiHint: 'abstract data',

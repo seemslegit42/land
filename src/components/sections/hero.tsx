@@ -8,7 +8,7 @@ export default function Hero() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-center lg:text-left">
                 <h1 className="font-headline text-5xl md:text-7xl font-black uppercase tracking-tighter text-primary-foreground animate-fade-in-up">
-                ΛΞVON OS
+                ΛΞVON OS™
                 </h1>
                 <p className="mt-4 max-w-2xl mx-auto lg:mx-0 text-lg md:text-xl text-muted-foreground animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
                 The Sentient Operating System for a New Era of Business. Autonomous, Self-Optimizing, and Steward-Owned.

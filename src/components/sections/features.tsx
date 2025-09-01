@@ -10,7 +10,7 @@ const features = [
   {
     icon: <Repeat className="w-8 h-8 text-accent" />,
     title: 'Self-Optimizing Systems',
-    description: 'AEVON continuously learns and adapts, improving efficiency and performance without human intervention.',
+    description: 'ΛΞVON continuously learns and adapts, improving efficiency and performance without human intervention.',
   },
   {
     icon: <GitBranch className="w-8 h-8 text-accent" />,

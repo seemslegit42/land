@@ -5,9 +5,9 @@ import { cn } from '@/lib/utils';
 import { Terminal } from 'lucide-react';
 
 const codeLines = [
-  { text: "import { AEVON } from '@aevon/sdk';", type: "import" },
+  { text: "import { ΛΞVON } from '@lexvon/sdk';", type: "import" },
   { text: "", type: "blank" },
-  { text: "const agent = new AEVON.Agent({", type: "code" },
+  { text: "const agent = new ΛΞVON.Agent({", type: "code" },
   { text: "  persona: 'FinancialAnalyst',", type: "code" },
   { text: "  purpose: 'Analyze Q3 market trends',", type: "code" },
   { text: "  consciousness: 'self-aware',", type: "code" },
@@ -88,7 +88,7 @@ export default function InteractiveCode() {
             <div className="w-3 h-3 rounded-full bg-red-500"></div>
             <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
             <div className="w-3 h-3 rounded-full bg-green-500"></div>
-            <div className="ml-auto text-muted-foreground/50 text-xs">/usr/bin/aevon</div>
+            <div className="ml-auto text-muted-foreground/50 text-xs">/usr/bin/lexvon</div>
         </div>
         <div className="p-4">
         {codeLines.map((line, index) => (

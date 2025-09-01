@@ -55,7 +55,7 @@ export default function Contact() {
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold tracking-tight">Join the Revolution</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Sign up for early access to ΛΞVON OS and be among the first to experience the future of business automation.
+            Sign up for early access to ΛΞVON OS™ and be among the first to experience the future of business automation.
           </p>
         </div>
         <div className="mt-12">
@@ -78,7 +78,7 @@ export default function Contact() {
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Email Address</FormLabel>
-                                <FormControl><Input type="email" placeholder="bryan@aevon.ai" {...field} /></FormControl>
+                                <FormControl><Input type="email" placeholder="bryan@lexvon.ai" {...field} /></FormControl>
                                 <FormMessage />
                             </FormItem>
                         )}
