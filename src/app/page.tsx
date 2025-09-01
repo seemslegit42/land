@@ -7,7 +7,7 @@ import Footer from '@/components/sections/footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ShieldCheck, Users, TrendingUp, Cpu, Zap, Building } from 'lucide-react';
+import { ShieldCheck, Users, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
 
 const Section = ({ id, className, children }: { id: string, className?: string, children: React.ReactNode }) => (
