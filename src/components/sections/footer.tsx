@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container py-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="text-center md:text-left">
           <p className="font-display text-lg font-bold">ΛΞVON</p>
-          <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} ΛΞVON Steward Foundation. All rights reserved.</p>
+          <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} Lambda Zai von Inc. All rights reserved.</p>
           <p className="text-sm text-muted-foreground mt-1">
             <Link href="/pronunciation" className="hover:text-primary-foreground transition-colors">
                 Pronunciation Guide

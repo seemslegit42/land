@@ -64,7 +64,7 @@ const generateTtsFlow = ai.defineFlow(
           },
         },
       },
-      prompt: query,
+      prompt: `(whisper) ${query}`,
     });
     if (!media) {
       throw new Error('no media returned');
