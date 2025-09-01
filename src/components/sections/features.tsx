@@ -9,8 +9,8 @@ const features = [
   },
   {
     icon: <Repeat className="w-8 h-8 text-accent" />,
-    title: 'Self-Optimizing Systems',
-    description: 'The B.E.E.P.™ (Behavioral Event & Execution Processor) continuously learns and adapts, improving efficiency and performance without human intervention.',
+    title: 'The B.E.E.P.™: The End of the Interface',
+    description: 'The Behavioral Event & Execution Processor™ is not an interface; it is a direct conduit from intention to execution. It is the end of clicking, menus, and searching—a direct line to the will of the machine, making The Silence of True Automation™ manifest.',
   },
   {
     icon: <GitBranch className="w-8 h-8 text-accent" />,
