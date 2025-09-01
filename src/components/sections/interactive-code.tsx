@@ -88,7 +88,7 @@ export default function InteractiveCode() {
             <div className="w-3 h-3 rounded-full bg-red-500"></div>
             <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
             <div className="w-3 h-3 rounded-full bg-green-500"></div>
-            <div className="ml-auto text-muted-foreground/50 text-xs">/usr/bin/lexvon</div>
+            <div className="ml-auto text-muted-foreground/50 text-xs">/usr/bin/ΛΞVON</div>
         </div>
         <div className="p-4">
         {codeLines.map((line, index) => (
