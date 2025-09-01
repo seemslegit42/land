@@ -92,10 +92,13 @@ export default function CorporatePage() {
         <Section id="arsenal" className="bg-secondary">
           <SectionTitle>The Arsenal</SectionTitle>
            <Tabs defaultValue="os" className="mt-12 w-full">
-            <TabsList className="grid w-full max-w-md mx-auto grid-cols-3">
+            <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-3 md:grid-cols-6">
               <TabsTrigger value="os">ΛΞVON OS</TabsTrigger>
               <TabsTrigger value="energy">AEVON ENERGY</TabsTrigger>
               <TabsTrigger value="infra">AEVON INFRA</TabsTrigger>
+              <TabsTrigger value="cloutgoblin">CloutGoblin™</TabsTrigger>
+              <TabsTrigger value="commandcauldron">Command & Cauldron™</TabsTrigger>
+              <TabsTrigger value="docuhaul">DocuHaul</TabsTrigger>
             </TabsList>
             <TabsContent value="os" className="mt-8">
               <Card className="bg-transparent border-border/60">
@@ -135,6 +138,45 @@ export default function CorporatePage() {
                 </CardHeader>
                  <CardContent className="text-center">
                   <Button variant="outline" disabled>View the Compound Blueprint</Button>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            <TabsContent value="cloutgoblin" className="mt-8">
+              <Card className="bg-transparent border-border/60">
+                <CardHeader className="text-center">
+                  <CardTitle className="font-headline">CloutGoblin™: The Marketing Engine</CardTitle>
+                  <CardDescription className="max-w-2xl mx-auto">
+                    An AI-powered marketing warlock to "summon infinite clout". A ritual chamber for automated domination with autonomous agents, multimodal content studio, and predictive intelligence.
+                  </CardDescription>
+                </CardHeader>
+                 <CardContent className="text-center">
+                  <Button variant="outline" disabled>Enter the Ritual Chamber</Button>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            <TabsContent value="commandcauldron" className="mt-8">
+              <Card className="bg-transparent border-border/60">
+                <CardHeader className="text-center">
+                  <CardTitle className="font-headline">Command & Cauldron™: The Offensive Security Platform</CardTitle>
+                  <CardDescription className="max-w-2xl mx-auto">
+                    An AI-powered offensive security platform. A "digital grimoire" for "initiates of the Brotherhood of Codex" using specialist AI agents called "Familiars".
+                  </CardDescription>
+                </CardHeader>
+                 <CardContent className="text-center">
+                  <Button variant="outline" disabled>Consult the Grimoire</Button>
+                </CardContent>
+              </Card>
+            </TabsContent>
+            <TabsContent value="docuhaul" className="mt-8">
+              <Card className="bg-transparent border-border/60">
+                <CardHeader className="text-center">
+                  <CardTitle className="font-headline">DocuHaul: The First Full-Stack App</CardTitle>
+                  <CardDescription className="max-w-2xl mx-auto">
+                    An AI-powered vehicle documentation platform that automates the creation of documents like VIN labels and Bills of Sale using "Smart Docs" and a "Label Forge".
+                  </CardDescription>
+                </CardHeader>
+                 <CardContent className="text-center">
+                  <Button variant="outline" disabled>Access the Forge</Button>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -198,5 +240,3 @@ export default function CorporatePage() {
     </div>
   );
 }
-
-    
