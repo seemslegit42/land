@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'ΛΞVON OS',
-  description: 'The Sentient Operating System for a New Era of Business.',
+  title: 'AEVON INC.',
+  description: 'An integrated ecosystem of autonomous software, symbiotic energy, and resilient infrastructure.',
 };
 
 export default function RootLayout({
