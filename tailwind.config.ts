@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['Poppins', 'sans-serif'],
-        headline: ['Lexend', 'sans-serif'],
+        body: ['Lexend', 'sans-serif'],
+        headline: ['Comfortaa', 'sans-serif'],
         display: ['Comfortaa', 'sans-serif'],
       },
       colors: {
