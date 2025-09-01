@@ -67,7 +67,7 @@ export default function Contact() {
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Full Name</FormLabel>
-                                <FormControl><Input placeholder="Bryan Marlow" {...field} /></FormControl>
+                                <FormControl><Input placeholder="B. Marlow" {...field} /></FormControl>
                                 <FormMessage />
                             </FormItem>
                         )}
