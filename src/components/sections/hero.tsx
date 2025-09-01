@@ -4,8 +4,6 @@ import InteractiveCode from '@/components/sections/interactive-code';
 export default function Hero() {
   return (
     <section id="hero" className="relative border-t border-border/40 overflow-hidden">
-      <div className="absolute -top-1/4 -right-1/4 w-1/2 h-1/2 iridescent-aurora opacity-20 rounded-full blur-3xl" />
-      <div className="absolute -bottom-1/4 -left-1/4 w-1/2 h-1/2 iridescent-aurora opacity-20 rounded-full blur-3xl" />
       <div className="container relative py-20 sm:py-32 lg:py-40">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-center lg:text-left">
