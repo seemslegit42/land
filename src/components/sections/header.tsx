@@ -27,7 +27,7 @@ const NavLink = ({ href, children }: { href: string; children: React.ReactNode }
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const isCorporatePage = pathname !== '/';
+  const isCorporatePage = pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,9 +45,9 @@ export default function Header() {
       )}
     >
       <div className="container flex h-16 items-center justify-between">
-        <Link href={isCorporatePage ? "/" : "#hero"} className="flex items-center gap-2">
+        <Link href={isCorporatePage ? "#hero" : "/"} className="flex items-center gap-2">
           <span className="font-display text-2xl font-bold text-primary-foreground">
-            {isCorporatePage ? 'AEVON INC.' : 'ΛΞVON'}
+            ΛΞVON
           </span>
         </Link>
         {isCorporatePage ? (
@@ -74,5 +74,3 @@ export default function Header() {
     </header>
   );
 }
-
-    

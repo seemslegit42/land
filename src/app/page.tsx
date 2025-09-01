@@ -64,7 +64,7 @@ export default function CorporatePage() {
                     </style>
                   </svg>
                 </div>
-                <h1 className="font-display text-5xl md:text-7xl font-black tracking-tighter">AEVON INC.</h1>
+                <h1 className="font-display text-5xl md:text-7xl font-black tracking-tighter">ΛΞVON</h1>
                 <p className="mt-4 text-xl md:text-2xl text-muted-foreground">Forging Sovereign Realities.</p>
                 <p className="mt-2 max-w-2xl mx-auto text-md md:text-lg text-muted-foreground/80">An integrated ecosystem of autonomous software, symbiotic energy, and resilient infrastructure.</p>
                 <div className="mt-8">
@@ -94,8 +94,8 @@ export default function CorporatePage() {
            <Tabs defaultValue="os" className="mt-12 w-full">
             <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-3 md:grid-cols-6">
               <TabsTrigger value="os">ΛΞVON OS</TabsTrigger>
-              <TabsTrigger value="energy">AEVON ENERGY</TabsTrigger>
-              <TabsTrigger value="infra">AEVON INFRA</TabsTrigger>
+              <TabsTrigger value="energy">ΛΞVON ENERGY</TabsTrigger>
+              <TabsTrigger value="infra">ΛΞVON INFRA</TabsTrigger>
               <TabsTrigger value="cloutgoblin">CloutGoblin™</TabsTrigger>
               <TabsTrigger value="commandcauldron">Command & Cauldron™</TabsTrigger>
               <TabsTrigger value="docuhaul">DocuHaul</TabsTrigger>
@@ -222,7 +222,7 @@ export default function CorporatePage() {
         <Section id="invitation" className="bg-secondary">
           <SectionTitle>Invest in a Sovereign Future</SectionTitle>
           <SectionParagraph>
-            An investment in AEVON INC. is a partnership in building a new, more resilient economic paradigm.
+            An investment in ΛΞVON is a partnership in building a new, more resilient economic paradigm.
           </SectionParagraph>
           <div className="mt-12 text-center space-y-4">
               <Button size="lg" disabled>
