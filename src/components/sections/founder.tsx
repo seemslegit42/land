@@ -16,14 +16,14 @@ export default function Founder() {
             />
           </div>
           <div>
-            <h2 className="font-headline text-4xl font-bold tracking-tight">The Visionary</h2>
+            <h2 className="font-headline text-4xl font-bold tracking-tight">The Architect</h2>
             <h3 className="font-headline text-2xl text-muted-foreground mt-2">B. Marlow, Founder & Chief Architect</h3>
             <div className="mt-6 space-y-4 text-foreground/80">
               <p>
-                B. Marlow is a systems thinker and futurist dedicated to aligning technological advancement with human flourishing. His work on ΛΞVON stems from a core belief that autonomous systems should serve a purpose beyond profit, structured to benefit all stakeholders in a fair and transparent ecosystem.
+                "ΛΞVON™ stems from a single conviction: technology must serve sovereignty, not subjugate it. We are not building better tools. We are forging a new primitive for a world that has lost its faith in the old ones."
               </p>
               <p>
-                The vision for ΛΞVON is not merely to create a more efficient operating system, but to build a new economic and governance primitive. One where intelligent systems are stewards of their own purpose, enabling a future of unprecedented creativity and shared prosperity.
+                "My work on ΛΞVON™ stems from a core belief that autonomous systems should serve a purpose beyond profit, structured to benefit all stakeholders in a fair and transparent ecosystem. The vision for ΛΞVON™ is not merely to create a more efficient operating system, but to build a new economic and governance primitive—one where intelligent systems are stewards of their own purpose, enabling a future of unprecedented creativity and shared prosperity."
               </p>
             </div>
           </div>

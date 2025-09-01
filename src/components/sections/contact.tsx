@@ -53,7 +53,7 @@ export default function Contact() {
     <section id="contact" className="py-20 sm:py-32 border-t border-border/40">
       <div className="container max-w-2xl mx-auto">
         <div className="text-center">
-          <h2 className="font-headline text-4xl font-bold tracking-tight">Join the Revolution</h2>
+          <h2 className="font-headline text-4xl font-bold tracking-tight">The Rite of Invocation™ Awaits.</h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Sign up for early access to ΛΞVON OS™ and be among the first to experience the future of business automation.
           </p>
@@ -96,7 +96,7 @@ export default function Contact() {
                     />
                     <Button type="submit" className="w-full" disabled={isSubmitting}>
                         {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                        Request Early Access
+                        Begin the Invocation
                     </Button>
                 </form>
             </Form>

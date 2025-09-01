@@ -80,7 +80,7 @@ export default function AgentActions() {
     <section id="agent-actions" className="py-20 sm:py-32 bg-secondary border-t border-border/40">
       <div className="container">
         <div className="text-center">
-          <h2 className="font-headline text-4xl font-bold tracking-tight">Agent Actions™ in Motion</h2>
+          <h2 className="font-headline text-4xl font-bold tracking-tight">The Engine in Motion</h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
             See how ΛΞVON's modular actions can be combined to automate any business process. No LLM calls here, just a demonstration.
           </p>
@@ -107,13 +107,13 @@ export default function AgentActions() {
                 <div>
                     <h3 className="font-headline text-lg font-semibold mb-2">2. Execute</h3>
                     <Button onClick={handleGenerate} disabled={isLoading} className="w-full">
-                        {isLoading ? <Loader2 className="animate-spin" /> : "Generate Output"}
+                        {isLoading ? <Loader2 className="animate-spin" /> : "Command the Action"}
                     </Button>
                 </div>
             </div>
 
             <div className="md:col-span-2">
-              <h3 className="font-headline text-lg font-semibold mb-2">Result</h3>
+              <h3 className="font-headline text-lg font-semibold mb-2">Dispatch</h3>
               <div className="rounded-lg border bg-background/80 font-mono text-sm p-4 min-h-[18rem] overflow-auto backdrop-blur-sm">
                 <div className="flex items-center gap-2 text-muted-foreground mb-4">
                   <Terminal className="w-4 h-4" />

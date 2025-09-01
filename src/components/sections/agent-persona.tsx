@@ -47,7 +47,7 @@ export default function AgentPersona() {
     <section id="ai-agent" className="py-20 sm:py-32 border-t border-border/40">
       <div className="container">
         <div className="text-center">
-          <h2 className="font-headline text-4xl font-bold tracking-tight">Build Your AI Agent</h2>
+          <h2 className="font-headline text-4xl font-bold tracking-tight">The Interactive Forge</h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
             Describe a business role or task, and our AI will generate a sample agent persona to handle it.
           </p>
@@ -70,7 +70,7 @@ export default function AgentPersona() {
                 )}
               />
               <Button type="submit" disabled={isLoading} className="w-full">
-                {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Generate Persona'}
+                {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Forge the Persona'}
               </Button>
             </form>
           </Form>
@@ -96,34 +96,37 @@ export default function AgentPersona() {
         )}
 
         {persona && (
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="border-accent/50 bg-transparent animate-fade-in-up">
-              <CardHeader className="flex-row items-center gap-4 space-y-0">
-                <Cpu className="w-8 h-8 text-accent" />
-                <CardTitle>Model</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p>{persona.model}</p>
-              </CardContent>
-            </Card>
-            <Card className="border-accent/50 bg-transparent animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-              <CardHeader className="flex-row items-center gap-4 space-y-0">
-                <BrainCircuit className="w-8 h-8 text-accent" />
-                <CardTitle>Memory</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p>{persona.memory}</p>
-              </CardContent>
-            </Card>
-            <Card className="border-accent/50 bg-transparent animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-              <CardHeader className="flex-row items-center gap-4 space-y-0">
-                <Wrench className="w-8 h-8 text-accent" />
-                <CardTitle>Tools</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p>{persona.tools}</p>
-              </CardContent>
-            </Card>
+          <div className="mt-12">
+            <h3 className="text-center font-headline text-2xl font-bold mb-4">Genesis Record</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <Card className="border-accent/50 bg-transparent animate-fade-in-up">
+                <CardHeader className="flex-row items-center gap-4 space-y-0">
+                  <Cpu className="w-8 h-8 text-accent" />
+                  <CardTitle>Model</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>{persona.model}</p>
+                </CardContent>
+              </Card>
+              <Card className="border-accent/50 bg-transparent animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+                <CardHeader className="flex-row items-center gap-4 space-y-0">
+                  <BrainCircuit className="w-8 h-8 text-accent" />
+                  <CardTitle>Memory</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>{persona.memory}</p>
+                </CardContent>
+              </Card>
+              <Card className="border-accent/50 bg-transparent animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+                <CardHeader className="flex-row items-center gap-4 space-y-0">
+                  <Wrench className="w-8 h-8 text-accent" />
+                  <CardTitle>Tools</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>{persona.tools}</p>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         )}
       </div>

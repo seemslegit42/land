@@ -5,12 +5,12 @@ const features = [
   {
     icon: <Bot className="w-8 h-8 text-accent" />,
     title: 'Autonomous Agents',
-    description: 'Deploy intelligent agents that operate independently, executing complex tasks and workflows 24/7.',
+    description: 'Reclaim Your Focus. Deploy autonomous agents to execute the mundane, liberating you to master your craft.',
   },
   {
     icon: <Repeat className="w-8 h-8 text-accent" />,
     title: 'Self-Optimizing Systems',
-    description: 'ΛΞVON continuously learns and adapts, improving efficiency and performance without human intervention.',
+    description: 'ΛΞVON™ continuously learns and adapts, improving efficiency and performance without human intervention.',
   },
   {
     icon: <GitBranch className="w-8 h-8 text-accent" />,
@@ -20,7 +20,7 @@ const features = [
   {
     icon: <ShieldCheck className="w-8 h-8 text-accent" />,
     title: 'Steward-Owned Governance',
-    description: 'A revolutionary ownership model ensuring the OS serves its purpose, not just profit motives.',
+    description: 'A System Bound by Vow.™ Our steward-ownership model is a legal and moral guarantee. The OS is locked to its purpose, forever immune to the extractive pressures of investors who do not share the mission.',
   },
 ];
 
@@ -29,9 +29,9 @@ export default function Features() {
     <section id="features" className="py-20 sm:py-32 border-t border-border/40">
       <div className="container">
         <div className="text-center">
-          <h2 className="font-headline text-4xl font-bold tracking-tight">The Future of Autonomy</h2>
+          <h2 className="font-headline text-4xl font-bold tracking-tight">The Arsenal of Autonomy</h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            ΛΞVON is more than an OS; it's a paradigm shift in how businesses operate and scale.
+            ΛΞVON™ is more than an OS; it's a paradigm shift in how businesses operate and scale.
           </p>
         </div>
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
