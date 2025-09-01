@@ -29,7 +29,7 @@ const SectionParagraph = ({ children }: { children: React.ReactNode }) => (
 
 const TrinityPillar = ({ title, description }: { title: string, description: string }) => (
   <div className="text-center">
-    <h3 className="font-headline text-xl font-semibold text-primary-foreground">{title}</h3>
+    <h3 className="font-headline text-xl font-semibold">{title}</h3>
     <p className="mt-2 text-muted-foreground">{description}</p>
   </div>
 )
@@ -78,35 +78,32 @@ export default function CorporatePage() {
 
         {/* The Doctrine (The Manifesto) */}
         <Section id="doctrine">
-          <SectionTitle>A War on Digital & Physical Dependency</SectionTitle>
+          <SectionTitle>Addressing the Owner's Paradox</SectionTitle>
           <SectionParagraph>
-            The conventional narrative of business challenges—cash flow, marketing, time scarcity—is a thin veil for deeper emotional truths: the terror of financial ruin, the anxiety of obscurity, and the fear of losing control. We address the unspoken desires of the Sovereign Founder.
+            The conventional narrative of business challenges—cash flow, marketing, time scarcity—is a thin veil for deeper emotional truths. We engineer solutions for the core psychological drivers of the Sovereign Founder.
           </SectionParagraph>
           <div className="mt-16 grid md:grid-cols-3 gap-12">
-            <TrinityPillar title="Autonomy" description="The visceral need for freedom and control over one's own destiny." />
-            <TrinityPillar title="Mastery" description="The intrinsic satisfaction of perfecting one's craft and being recognized for unparalleled expertise." />
+            <TrinityPillar title="Autonomy" description="The visceral need for freedom and control over one's own destiny, free from extractive systems." />
+            <TrinityPillar title="Mastery" description="The intrinsic satisfaction of perfecting one's craft, enabled by tools that eliminate cognitive friction." />
             <TrinityPillar title="Purpose" description="The drive to build something tangible and lasting that is an extension of one's own identity and values." />
           </div>
         </Section>
 
         {/* The Arsenal (Ventures & Divisions) */}
         <Section id="arsenal">
-          <SectionTitle>The Arsenal of an Empire 🏰</SectionTitle>
+          <SectionTitle>The Arsenal of a New Economy</SectionTitle>
            <Tabs defaultValue="os" className="mt-12 w-full">
-            <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-3 md:grid-cols-6">
+            <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-3 md:grid-cols-3">
               <TabsTrigger value="os">ΛΞVON OS</TabsTrigger>
-              <TabsTrigger value="energy">ΛΞVON ENERGY</TabsTrigger>
-              <TabsTrigger value="infra">ΛΞVON INFRA</TabsTrigger>
-              <TabsTrigger value="cloutgoblin">CloutGoblin™</TabsTrigger>
-              <TabsTrigger value="commandcauldron">Command & Cauldron™</TabsTrigger>
-              <TabsTrigger value="docuhaul">DocuHaul</TabsTrigger>
+              <TabsTrigger value="energy">AEVON ENERGY</TabsTrigger>
+              <TabsTrigger value="infra">AEVON INFRASTRUCTURE</TabsTrigger>
             </TabsList>
             <TabsContent value="os" className="mt-8">
               <Card>
                 <CardHeader className="text-center">
-                  <CardTitle className="font-headline">The Agentic Arsenal: The Silence of True Automation.™</CardTitle>
+                  <CardTitle className="font-headline">The Agentic OS: A Post-SaaS Artifact</CardTitle>
                   <CardDescription className="max-w-2xl mx-auto">
-                    A "Post-SaaS Artifact™" designed to obsolete the SaaS market. The B.E.E.P.™ serves as the command-line brain, and the Argentarius Array as the cabinet of hyper-competent AI agents.
+                     A sovereign digital operations platform engineered to obsolete the fragmented SaaS market by delivering "The Silence of True Automation."
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="text-center">
@@ -119,65 +116,26 @@ export default function CorporatePage() {
             <TabsContent value="energy" className="mt-8">
               <Card>
                 <CardHeader className="text-center">
-                  <CardTitle className="font-headline">The Symbiotic Moat: Sovereignty Forged from Liability.</CardTitle>
+                  <CardTitle className="font-headline">The Symbiotic Moat: Sovereignty from Liability</CardTitle>
                   <CardDescription className="max-w-2xl mx-auto">
-                    Achieving energy independence by repurposing Alberta's orphan wells for geothermal power, supplemented by advanced agrivoltaics. Energy as a sovereign asset, not a cost.
+                    Transforming provincial liabilities into strategic assets by repurposing orphan wells for geothermal power, creating energy independence.
                   </CardDescription>
                 </CardHeader>
                  <CardContent className="text-center">
-                  <Button variant="outline" disabled>Explore the Geo-Nodes</Button>
+                  <Button variant="outline" disabled>Explore Geo-Nodes</Button>
                 </CardContent>
               </Card>
             </TabsContent>
             <TabsContent value="infra" className="mt-8">
               <Card>
                 <CardHeader className="text-center">
-                  <CardTitle className="font-headline">The Genesis Node: The Doctrine, Made Manifest.</CardTitle>
+                  <CardTitle className="font-headline">The Genesis Node: Doctrine Made Manifest</CardTitle>
                   <CardDescription className="max-w-2xl mx-auto">
-                    The "Sovereign Compound" in Sturgeon County is the living proof-of-concept. An integrated system of data, energy, and agri-tech that makes the entire vision tangible and bankable.
+                    The "Sovereign Compound" is our primary marketing asset—a living proof-of-concept integrating data, energy, and agri-tech into a tangible, bankable system.
                   </CardDescription>
                 </CardHeader>
                  <CardContent className="text-center">
-                  <Button variant="outline" disabled>View the Compound Blueprint</Button>
-                </CardContent>
-              </Card>
-            </TabsContent>
-            <TabsContent value="cloutgoblin" className="mt-8">
-              <Card>
-                <CardHeader className="text-center">
-                  <CardTitle className="font-headline">CloutGoblin™: The Marketing Engine</CardTitle>
-                  <CardDescription className="max-w-2xl mx-auto">
-                    An AI-powered marketing warlock to "summon infinite clout". A ritual chamber for automated domination with autonomous agents, multimodal content studio, and predictive intelligence.
-                  </CardDescription>
-                </CardHeader>
-                 <CardContent className="text-center">
-                  <Button variant="outline" disabled>Enter the Ritual Chamber</Button>
-                </CardContent>
-              </Card>
-            </TabsContent>
-            <TabsContent value="commandcauldron" className="mt-8">
-              <Card>
-                <CardHeader className="text-center">
-                  <CardTitle className="font-headline">Command & Cauldron™: The Offensive Security Platform</CardTitle>
-                  <CardDescription className="max-w-2xl mx-auto">
-                    An AI-powered offensive security platform. A "digital grimoire" for "initiates of the Brotherhood of Codex" using specialist AI agents called "Familiars".
-                  </CardDescription>
-                </CardHeader>
-                 <CardContent className="text-center">
-                  <Button variant="outline" disabled>Consult the Grimoire</Button>
-                </CardContent>
-              </Card>
-            </TabsContent>
-            <TabsContent value="docuhaul" className="mt-8">
-              <Card>
-                <CardHeader className="text-center">
-                  <CardTitle className="font-headline">DocuHaul: The First Full-Stack App</CardTitle>
-                  <CardDescription className="max-w-2xl mx-auto">
-                    An AI-powered vehicle documentation platform that automates the creation of documents like VIN labels and Bills of Sale using "Smart Docs" and a "Label Forge".
-                  </CardDescription>
-                </CardHeader>
-                 <CardContent className="text-center">
-                  <Button variant="outline" disabled>Access the Forge</Button>
+                  <Button variant="outline" disabled>View Compound Blueprint</Button>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -223,7 +181,7 @@ export default function CorporatePage() {
         <Section id="invitation">
           <SectionTitle>Invest in a Sovereign Future</SectionTitle>
           <SectionParagraph>
-            An investment in ΛΞVON is a partnership in building a new, more resilient economic paradigm.
+            An investment in ΛΞVON is a partnership in building a new, more resilient economic paradigm. We are seeking strategic partners for our initial funding rounds.
           </SectionParagraph>
           <div className="mt-12 text-center space-y-4">
               <Button size="lg" disabled>
@@ -235,9 +193,11 @@ export default function CorporatePage() {
                 </Link>
               </p>
           </div>
-        </Section>
+        </section>
       </main>
       <Footer />
     </div>
   );
 }
+
+    
