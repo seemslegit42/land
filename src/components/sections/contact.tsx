@@ -50,7 +50,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 sm:py-32">
+    <section id="contact" className="py-20 sm:py-32 border-t border-border/40">
       <div className="container max-w-2xl mx-auto">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold tracking-tight">Join the Revolution</h2>

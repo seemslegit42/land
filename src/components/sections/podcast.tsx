@@ -28,7 +28,7 @@ const episodes = [
 
 export default function Podcast() {
   return (
-    <section id="podcast" className="py-20 sm:py-32 bg-secondary">
+    <section id="podcast" className="py-20 sm:py-32 bg-secondary border-t border-border/40">
       <div className="container">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold tracking-tight">Disruption Dispensed</h2>

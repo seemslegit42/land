@@ -11,7 +11,7 @@ const GovernanceMoatIcon = () => (
 
 export default function Stewardship() {
   return (
-    <section id="stewardship" className="py-20 sm:py-32 bg-secondary">
+    <section id="stewardship" className="py-20 sm:py-32 bg-secondary border-t border-border/40">
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>

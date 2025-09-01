@@ -58,7 +58,7 @@ export default function AgentActions() {
   }
 
   return (
-    <section id="agent-actions" className="py-20 sm:py-32 bg-secondary">
+    <section id="agent-actions" className="py-20 sm:py-32 bg-secondary border-t border-border/40">
       <div className="container">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold tracking-tight">Agent Actions™ in Motion</h2>

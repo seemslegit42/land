@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 export default function Founder() {
   return (
-    <section id="vision" className="py-20 sm:py-32">
+    <section id="vision" className="py-20 sm:py-32 border-t border-border/40">
       <div className="container">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="relative aspect-square md:aspect-auto md:h-full max-w-md mx-auto">

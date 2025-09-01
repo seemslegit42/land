@@ -44,7 +44,7 @@ export default function AgentPersona() {
   }
 
   return (
-    <section id="ai-agent" className="py-20 sm:py-32">
+    <section id="ai-agent" className="py-20 sm:py-32 border-t border-border/40">
       <div className="container">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold tracking-tight">Build Your AI Agent</h2>
