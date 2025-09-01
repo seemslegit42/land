@@ -8,7 +8,7 @@ import Footer from '@/components/sections/footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ShieldCheck, Users, TrendingUp } from 'lucide-react';
+import { ShieldCheck, Users, TrendingUp, Cpu, Flame, Building } from 'lucide-react';
 import Link from 'next/link';
 
 const Section = ({ id, className, children }: { id: string, className?: string, children: React.ReactNode }) => (
@@ -93,9 +93,9 @@ export default function CorporatePage() {
           <SectionTitle>The Arsenal of a New Economy</SectionTitle>
            <Tabs defaultValue="os" className="mt-12 w-full">
             <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-3 md:grid-cols-3">
-              <TabsTrigger value="os">ΛΞVON OS</TabsTrigger>
-              <TabsTrigger value="energy">AEVON ENERGY</TabsTrigger>
-              <TabsTrigger value="infra">AEVON INFRASTRUCTURE</TabsTrigger>
+              <TabsTrigger value="os"><Cpu className="mr-2"/>ΛΞVON OS</TabsTrigger>
+              <TabsTrigger value="energy"><Flame className="mr-2"/>AEVON ENERGY</TabsTrigger>
+              <TabsTrigger value="infra"><Building className="mr-2"/>AEVON INFRASTRUCTURE</TabsTrigger>
             </TabsList>
             <TabsContent value="os" className="mt-8">
               <Card>

@@ -10,7 +10,9 @@ import { generateTts } from '@/ai/flows/generate-tts';
 import { useState } from 'react';
 import { Volume2, Loader2 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
-import Stewardship from '@/components/sections/stewardship';
+import { cn } from '@/lib/utils';
+
+type Syllable = 'Lambda' | 'Xi' | 'Von';
 
 const Section = ({ id, className, children }: { id: string, className?: string, children: React.ReactNode }) => (
   <section id={id} className={`py-16 sm:py-24 ${className}`}>
@@ -47,22 +49,36 @@ const GovernanceMoatIcon = () => (
 )
 
 export default function PronunciationPage() {
-    const [audioUrl, setAudioUrl] = useState<string | null>(null);
-    const [isLoading, setIsLoading] = useState(false);
+    const [audioUrls, setAudioUrls] = useState<Record<Syllable, string | null>>({ Lambda: null, Xi: null, Von: null });
+    const [loadingSyllable, setLoadingSyllable] = useState<Syllable | null>(null);
 
-    const handlePlayPronunciation = async () => {
-        setIsLoading(true);
+    const handlePlayPronunciation = async (syllable: Syllable, text: string) => {
+        if (loadingSyllable) return;
+
+        if (audioUrls[syllable]) {
+            new Audio(audioUrls[syllable]!).play();
+            return;
+        }
+
+        setLoadingSyllable(syllable);
         try {
-            const { media } = await generateTts("Lambda Xi Von");
-            setAudioUrl(media);
+            const { media } = await generateTts(text);
+            setAudioUrls(prev => ({ ...prev, [syllable]: media }));
             const audio = new Audio(media);
             audio.play();
         } catch (e) {
             console.error("Failed to generate TTS", e);
         } finally {
-            setIsLoading(false);
+            setLoadingSyllable(null);
         }
     };
+
+    const pronunciationData: { key: Syllable, symbol: string, title: string, phonetic: string, text: string }[] = [
+      { key: 'Lambda', symbol: 'Λ', title: 'Lambda', phonetic: '"LAM-duh"', text: 'Lambda' },
+      { key: 'Xi', symbol: 'Ξ', title: 'Xi', phonetic: '"ZAI"', text: 'Zai' },
+      { key: 'Von', symbol: 'VON', title: 'Von', phonetic: '"VAWN"', text: 'Von' },
+    ];
+
 
   return (
     <div className="flex flex-col min-h-screen bg-background/80 text-foreground">
@@ -70,7 +86,6 @@ export default function PronunciationPage() {
       <main className="flex-grow">
           {/* Hero */}
          <section id="hero" className="relative text-center py-24 sm:py-32">
-           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background"></div>
             <div className="relative z-10 p-4 container max-w-4xl mx-auto">
                 <p className="text-sm font-bold text-accent uppercase tracking-widest">Hieroglyphs Decoded</p>
                 <h1 className="font-display text-5xl md:text-7xl font-black tracking-tighter mt-4">Pronouncing ΛΞVON</h1>
@@ -83,41 +98,29 @@ export default function PronunciationPage() {
             <SectionTitle>The Codex of Speech</SectionTitle>
             <SectionParagraph>Our name uses Greek letters to create a unique, futuristic identity. Here is the correct pronunciation.</SectionParagraph>
             <div className="mt-16 grid md:grid-cols-3 gap-8 text-center">
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="font-display text-5xl text-accent">Λ</CardTitle>
-                        <CardDescription className="font-headline text-2xl mt-2">Lambda</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-lg text-muted-foreground">"LAM-duh"</p>
-                    </CardContent>
+              {pronunciationData.map(({key, symbol, title, phonetic, text})=>(
+                <Card 
+                  key={key} 
+                  onClick={() => handlePlayPronunciation(key, text)}
+                  className="group cursor-pointer transition-all hover:bg-accent/10 hover:border-accent"
+                >
+                  <CardHeader>
+                      <CardTitle className="font-display text-5xl text-accent transition-transform group-hover:scale-110">{symbol}</CardTitle>
+                      <CardDescription className="font-headline text-2xl mt-2">{title}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex items-center justify-center gap-2">
+                    <p className="text-lg text-muted-foreground">{phonetic}</p>
+                    {loadingSyllable === key ? (
+                       <Loader2 className="w-5 h-5 animate-spin"/>
+                    ) : (
+                       <Volume2 className="w-5 h-5 text-muted-foreground transition-all group-hover:text-accent group-hover:scale-110" />
+                    )}
+                  </CardContent>
                 </Card>
-                 <Card>
-                    <CardHeader>
-                        <CardTitle className="font-display text-5xl text-accent">Ξ</CardTitle>
-                        <CardDescription className="font-headline text-2xl mt-2">Xi</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-lg text-muted-foreground">"ZAI" <span className="text-sm">(rhymes with "sigh")</span></p>
-                    </CardContent>
-                </Card>
-                 <Card>
-                    <CardHeader>
-                        <CardTitle className="font-display text-5xl text-accent">VON</CardTitle>
-                        <CardDescription className="font-headline text-2xl mt-2">Von</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-lg text-muted-foreground">"VAWN"</p>
-                    </CardContent>
-                </Card>
+              ))}
             </div>
             <div className="mt-16 text-center">
-                <h3 className="font-headline text-2xl font-bold">Hear the Doctrine</h3>
-                <p className="mt-2 text-muted-foreground">Click to hear the correct pronunciation, generated by our own systems.</p>
-                <Button onClick={handlePlayPronunciation} disabled={isLoading} size="lg" className="mt-6">
-                    {isLoading ? <Loader2 className="animate-spin" /> : <Volume2 />}
-                    <span className="ml-2">LAM-duh • ZAI • VAWN</span>
-                </Button>
+                <p className="text-muted-foreground">Click any card to hear its pronunciation.</p>
             </div>
         </Section>
         
