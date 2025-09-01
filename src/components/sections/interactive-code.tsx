@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -5,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { Terminal } from 'lucide-react';
 
 const codeLines = [
-  { text: "import { ΛΞVON } from '@lexvon/sdk';", type: "import" },
+  { text: "import { ΛΞVON } from '@aevon/os';", type: "import" },
   { text: "", type: "blank" },
   { text: "const agent = new ΛΞVON.Agent({", type: "code" },
   { text: "  persona: 'FinancialAnalyst',", type: "code" },

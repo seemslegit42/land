@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -38,7 +39,7 @@ Summary: Strong quarterly growth, Q4 performance exceeded forecast by 20%. Recom
     result: `Meeting Scheduled!
 
 Title: Project Sync with Acme Corp
-Attendees: you@lexvon.ai, team@acme.com
+Attendees: initiate@aevon.os, team@acme.com
 Date: Friday, [Current Date + 3 days]
 Time: 10:00 AM PST
 Location: Google Meet
