@@ -16,9 +16,9 @@ export default function Home() {
       <main className="flex-grow">
         <Hero />
         <Features />
-        <Podcast />
-        <AgentPersona />
         <AgentActions />
+        <AgentPersona />
+        <Podcast />
         <Founder />
         <Stewardship />
         <Contact />
