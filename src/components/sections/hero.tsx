@@ -3,7 +3,7 @@ import InteractiveCode from '@/components/sections/interactive-code';
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative border-t border-border/40 overflow-hidden">
+    <section id="hero" className="relative overflow-hidden">
       <div className="container relative py-20 sm:py-32 lg:py-40">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-center lg:text-left">

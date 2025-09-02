@@ -102,7 +102,7 @@ export default function PronunciationPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
       <main className="flex-grow">
-        <div className="overflow-hidden">
+        <div className="bg-background/80">
             {/* Pronunciation Guide */}
             <Section id="pronunciation-guide">
                 <SectionTitle>The Codex of Speech</SectionTitle>
@@ -181,5 +181,3 @@ export default function PronunciationPage() {
     </div>
   );
 }
-
-    

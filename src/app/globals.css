@@ -63,10 +63,6 @@
 }
 
 @layer utilities {
-  .bg-grid-pattern {
-    background-image: linear-gradient(hsl(var(--border)) 1px, transparent 1px), linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px);
-    background-size: 2rem 2rem;
-  }
   .animate-fade-in-up {
     animation: fade-in-up 0.5s ease-out forwards;
     opacity: 0;

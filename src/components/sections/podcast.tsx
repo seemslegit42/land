@@ -28,13 +28,13 @@ const episodes = [
 
 export default function Podcast() {
   return (
-    <section id="podcast" className="py-20 sm:py-32 bg-secondary border-t border-border/40">
+    <section id="podcast" className="py-20 sm:py-32 border-t border-border/40">
       <div className="container">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold tracking-tight">The Doctrine, Broadcasted.</h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+          <div className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
            Tune in to the war council. Dispatches from the front lines against the SaaS industrial complex.
-          </p>
+          </div>
         </div>
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {episodes.map((episode) => (

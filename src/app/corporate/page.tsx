@@ -99,7 +99,7 @@ export default function CorporatePage() {
             <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-3 md:grid-cols-3">
               <TabsTrigger value="os"><Cpu className="mr-2"/>ΛΞVON OS</TabsTrigger>
               <TabsTrigger value="energy"><Flame className="mr-2"/>AEVON ENERGY</TabsTrigger>
-              <TabsTrigger value="infra"><Building className="mr-2"/>AEVON INFRASTRUCTURE</TabsTrigger>
+              <TabsTrigger value="infra"><Building className="mr-2"/>AEVON INFRA</TabsTrigger>
             </TabsList>
             <TabsContent value="os" className="mt-8">
               <Card>
@@ -202,5 +202,3 @@ export default function CorporatePage() {
     </div>
   );
 }
-
-    
