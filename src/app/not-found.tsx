@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -7,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import Header from '@/components/sections/header';
 import Footer from '@/components/sections/footer';
 
-export default function NotFound() {
+function NotFound() {
   return (
     <div className="flex flex-col min-h-screen bg-background/80 text-foreground">
       <Header />
@@ -37,3 +36,5 @@ export default function NotFound() {
     </div>
   );
 }
+
+export default NotFound;
