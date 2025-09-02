@@ -25,10 +25,16 @@ export default function Header() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
       e.preventDefault();
       const targetId = href.substring(1);
+      
+      if (href === '/corporate') {
+          window.location.href = href;
+          return;
+      }
+      
       const targetElement = document.getElementById(targetId);
       if (targetElement) {
         window.scrollTo({
-            top: targetElement.offsetTop - 80,
+            top: targetElement.offsetTop - 80, // Adjusted for header height
             behavior: 'smooth'
         });
       } else if (href === '#hero') {
