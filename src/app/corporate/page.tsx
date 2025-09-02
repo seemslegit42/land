@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -32,6 +33,28 @@ const TrinityPillar = ({ title, description }: { title: string, description: str
   </div>
 );
 
+const GovernanceMoatIcon = () => (
+    <svg viewBox="0 0 100 100" className="w-full h-full text-accent" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <style>
+          {`
+            @keyframes pulse {
+              0%, 100% { opacity: 0.7; }
+              50% { opacity: 1; }
+            }
+            .pulse-path {
+              animation: pulse 3s infinite ease-in-out;
+            }
+            .pulse-path:nth-child(2) { animation-delay: 0.5s; }
+            .pulse-path:nth-child(3) { animation-delay: 1s; }
+          `}
+        </style>
+        <path className="pulse-path" d="M20 30H80" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
+        <path className="pulse-path" d="M20 50H80" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
+        <path className="pulse-path" d="M20 70H80" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
+    </svg>
+);
+
+
 export default function CorporatePage() {
   return (
     <div className="flex flex-col min-h-screen bg-background/80 text-foreground">
@@ -42,25 +65,8 @@ export default function CorporatePage() {
         <section id="hero" className="relative h-screen flex items-center justify-center text-center overflow-hidden">
            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background"></div>
             <div className="relative z-10 p-4">
-                <div className="flex justify-center items-center mb-6">
-                  <svg viewBox="0 0 100 100" className="w-24 h-24 text-accent" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 30H80" stroke="currentColor" strokeWidth="4"/>
-                    <path d="M20 50H80" stroke="currentColor" strokeWidth="4"/>
-                    <path d="M20 70H80" stroke="currentColor" strokeWidth="4"/>
-                    <style>
-                      {`
-                        @keyframes pulse {
-                          0%, 100% { opacity: 0.7; }
-                          50% { opacity: 1; }
-                        }
-                        path {
-                          animation: pulse 3s infinite ease-in-out;
-                        }
-                        path:nth-child(2) { animation-delay: 0.5s; }
-                        path:nth-child(3) { animation-delay: 1s; }
-                      `}
-                    </style>
-                  </svg>
+                <div className="flex justify-center items-center mb-6 w-24 h-24 mx-auto">
+                  <GovernanceMoatIcon />
                 </div>
                 <h1 className="font-display text-5xl md:text-7xl font-black tracking-tighter">ΛΞVON</h1>
                 <p className="mt-4 text-xl md:text-2xl text-muted-foreground">Forging Sovereign Realities.</p>
@@ -112,11 +118,11 @@ export default function CorporatePage() {
             </TabsContent>
             <TabsContent value="energy" className="mt-8">
               <Card>
-                <CardHeader className="text-center">
-                  <CardTitle className="font-headline">The Symbiotic Moat: Sovereignty from Liability</CardTitle>
-                  <CardDescription className="max-w-2xl mx-auto">
-                    Transforming provincial liabilities into strategic assets by repurposing orphan wells for geothermal power, creating energy independence.
-                  </CardDescription>
+                 <CardHeader className="text-center">
+                    <CardTitle className="font-headline">The Symbiotic Moat: Sovereignty from Liability</CardTitle>
+                    <CardDescription className="max-w-2xl mx-auto">
+                        Transforming provincial liabilities into strategic assets by repurposing orphan wells for geothermal power, creating energy independence.
+                    </CardDescription>
                 </CardHeader>
                  <CardContent className="text-center">
                   <Button variant="outline" disabled>Explore Geo-Nodes</Button>
@@ -126,10 +132,10 @@ export default function CorporatePage() {
             <TabsContent value="infra" className="mt-8">
               <Card>
                 <CardHeader className="text-center">
-                  <CardTitle className="font-headline">The Genesis Node: Doctrine Made Manifest</CardTitle>
-                  <CardDescription className="max-w-2xl mx-auto">
-                    The "Sovereign Compound" is our primary marketing asset—a living proof-of-concept integrating data, energy, and agri-tech into a tangible, bankable system.
-                  </CardDescription>
+                    <CardTitle className="font-headline">The Genesis Node: Doctrine Made Manifest</CardTitle>
+                    <CardDescription className="max-w-2xl mx-auto">
+                        The "Sovereign Compound" is our primary marketing asset—a living proof-of-concept integrating data, energy, and agri-tech into a tangible, bankable system.
+                    </CardDescription>
                 </CardHeader>
                  <CardContent className="text-center">
                   <Button variant="outline" disabled>View Compound Blueprint</Button>
@@ -196,3 +202,5 @@ export default function CorporatePage() {
     </div>
   );
 }
+
+    

@@ -27,9 +27,22 @@ const SectionParagraph = ({ children }: { children: React.ReactNode }) => (
 
 const GovernanceMoatIcon = () => (
     <svg viewBox="0 0 100 100" className="w-full h-full text-primary" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M20 30H80" stroke="currentColor" strokeWidth="4"/>
-        <path d="M20 50H80" stroke="currentColor" strokeWidth="4"/>
-        <path d="M20 70H80" stroke="currentColor" strokeWidth="4"/>
+        <style>
+          {`
+            @keyframes pulse {
+              0%, 100% { opacity: 0.7; }
+              50% { opacity: 1; }
+            }
+            .pulse-path {
+              animation: pulse 3s infinite ease-in-out;
+            }
+            .pulse-path:nth-child(2) { animation-delay: 0.5s; }
+            .pulse-path:nth-child(3) { animation-delay: 1s; }
+          `}
+        </style>
+        <path className="pulse-path" d="M20 30H80" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
+        <path className="pulse-path" d="M20 50H80" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
+        <path className="pulse-path" d="M20 70H80" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
     </svg>
 );
 
@@ -89,7 +102,7 @@ export default function PronunciationPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
       <main className="flex-grow">
-        <div className="bg-grid-pattern">
+        <div className="overflow-hidden">
             {/* Pronunciation Guide */}
             <Section id="pronunciation-guide">
                 <SectionTitle>The Codex of Speech</SectionTitle>
@@ -168,3 +181,5 @@ export default function PronunciationPage() {
     </div>
   );
 }
+
+    
