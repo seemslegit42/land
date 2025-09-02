@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import React from 'react';
@@ -119,7 +117,7 @@ export default function CorporatePage() {
                   <CardDescription className="max-w-2xl mx-auto">
                     Transforming provincial liabilities into strategic assets by repurposing orphan wells for geothermal power, creating energy independence.
                   </CardDescription>
-                </Header>
+                </CardHeader>
                  <CardContent className="text-center">
                   <Button variant="outline" disabled>Explore Geo-Nodes</Button>
                 </CardContent>
@@ -132,7 +130,7 @@ export default function CorporatePage() {
                   <CardDescription className="max-w-2xl mx-auto">
                     The "Sovereign Compound" is our primary marketing asset—a living proof-of-concept integrating data, energy, and agri-tech into a tangible, bankable system.
                   </CardDescription>
-                </Header>
+                </CardHeader>
                  <CardContent className="text-center">
                   <Button variant="outline" disabled>View Compound Blueprint</Button>
                 </CardContent>
