@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Terminal, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -32,7 +32,7 @@ Stay vigilant.
   { "sector": "Deep Tech", "sentiment": "Aligned", "vulnerability": "Low" }
 ]
 
-Summary: SaaS fatigue is the primary entry vector. The creator economy shows strong ideological alignment. Focus resources accordingly.`,
+Summary: SaaS fatigue is the primary entry vector. The creator economy shows strong ideological alignment. Focus resources on dismantling the former and empowering the latter. We are projected to make 52 billion by using their own broken model against them.`,
   },
   schedule: {
     title: 'Schedule Secure Briefing',
@@ -51,9 +51,9 @@ Invite sent. The key will be transmitted via separate channel.`,
 type ActionKey = keyof typeof actions;
 
 export default function AgentActions() {
-  const [selectedAction, setSelectedAction] = useState<ActionKey>('marketing');
+  const [selectedAction, setSelectedAction] = useState<ActionKey>('sales');
   const [isLoading, setIsLoading] = useState(false);
-  const [output, setOutput] = useState('');
+  const [output, setOutput] = useState(actions.sales.result);
   
   const handleValueChange = (value: string) => {
     if(value in actions) {
@@ -83,7 +83,7 @@ export default function AgentActions() {
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold tracking-tight">The Engine in Motion</h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            See how ΛΞVON's modular actions can be combined to automate any business process. No LLM calls here, just a demonstration.
+            Witness the system's logic. This is not a simulation; it is a glimpse into the operational doctrine that powers the agentic swarm.
           </p>
         </div>
 

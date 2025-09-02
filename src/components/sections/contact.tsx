@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm } from 'react-hook-form';
@@ -36,8 +37,8 @@ export default function Contact() {
     const result = await submitContactForm(values);
     if(result.success) {
         toast({
-            title: "Submission Received!",
-            description: "We've added you to our early access list. We'll be in touch.",
+            title: "Transmission Received.",
+            description: "Your data has been assimilated. We will be in touch... if you are deemed worthy.",
         });
         form.reset();
     } else {
@@ -67,7 +68,7 @@ export default function Contact() {
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Full Name</FormLabel>
-                                <FormControl><Input placeholder="Your Full Name" {...field} /></FormControl>
+                                <FormControl><Input placeholder='"The Architect" (or your preferred title)' {...field} /></FormControl>
                                 <FormMessage />
                             </FormItem>
                         )}
@@ -78,7 +79,7 @@ export default function Contact() {
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Email Address</FormLabel>
-                                <FormControl><Input type="email" placeholder="your.email@example.com" {...field} /></FormControl>
+                                <FormControl><Input type="email" placeholder="your.investor.relations@legacy-saas.com" {...field} /></FormControl>
                                 <FormMessage />
                             </FormItem>
                         )}
@@ -89,7 +90,7 @@ export default function Contact() {
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Your Message (Optional)</FormLabel>
-                                <FormControl><Textarea placeholder="Tell us what you're excited to build..." {...field} /></FormControl>
+                                <FormControl><Textarea placeholder="Confess the vulnerabilities of your current software stack..." {...field} /></FormControl>
                                 <FormMessage />
                             </FormItem>
                         )}
