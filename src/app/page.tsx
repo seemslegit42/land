@@ -9,8 +9,6 @@ import Features from '@/components/sections/features';
 import Podcast from '@/components/sections/podcast';
 import AgentActions from '@/components/sections/agent-actions';
 import AgentPersona from '@/components/sections/agent-persona';
-import Founder from '@/components/sections/founder';
-import Stewardship from '@/components/sections/stewardship';
 import Contact from '@/components/sections/contact';
 
 export default function Home() {
@@ -23,8 +21,6 @@ export default function Home() {
             <AgentActions />
             <Podcast />
             <AgentPersona />
-            <Founder />
-            <Stewardship />
             <Contact />
           </main>
           <Footer />
