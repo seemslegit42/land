@@ -13,7 +13,10 @@ const NavLink = ({ href, children }: { href: string; children: React.ReactNode }
     const targetId = href.substring(1);
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
+      window.scrollTo({
+        top: targetElement.offsetTop - 80, // Offset for sticky header
+        behavior: 'smooth',
+      });
     }
   };
 
@@ -29,6 +32,7 @@ export default function Header() {
   const pathname = usePathname();
   
   const isCorporatePage = pathname === '/corporate';
+  const isMainPage = pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,6 +41,32 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+      if (isMainPage || isCorporatePage) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+  };
+  
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      e.preventDefault();
+      const targetId = href.substring(1);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+        });
+      }
+  };
+
+  const getLogoLink = () => {
+      if(isMainPage) return '#hero';
+      if(isCorporatePage) return '#hero';
+      return '/';
+  }
+
 
   return (
     <header
@@ -47,7 +77,7 @@ export default function Header() {
     >
       <div className="container flex h-16 items-center justify-between">
         <div className="flex items-center gap-2">
-            <Link href={isCorporatePage ? "#hero" : "/"} className="flex items-center gap-2">
+            <Link href={getLogoLink()} onClick={handleLogoClick} className="flex items-center gap-2">
             <span className="font-display text-2xl font-bold text-primary-foreground">
                 ΛΞVON
             </span>
@@ -57,24 +87,23 @@ export default function Header() {
         <nav className="hidden md:flex items-center space-x-6">
           {isCorporatePage ? (
             <>
-              <NavLink href="#doctrine">Doctrine</NavLink>
-              <NavLink href="#arsenal">Arsenal</NavLink>
-              <NavLink href="#governance">Governance</NavLink>
+              <a href="#doctrine" onClick={(e) => handleNavClick(e, '#doctrine')} className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary-foreground">Doctrine</a>
+              <a href="#arsenal" onClick={(e) => handleNavClick(e, '#arsenal')} className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary-foreground">Arsenal</a>
+              <a href="#governance" onClick={(e) => handleNavClick(e, '#governance')} className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary-foreground">Governance</a>
             </>
           ) : (
             <>
-              <NavLink href="#features">Features</NavLink>
-              <NavLink href="#podcast">Podcast</NavLink>
-              <NavLink href="#ai-agent">AI Agent</NavLink>
-              <NavLink href="#governance">Governance</NavLink>
+              <a href="#features" onClick={(e) => handleNavClick(e, '#features')} className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary-foreground">Features</a>
+              <a href="#podcast" onClick={(e) => handleNavClick(e, '#podcast')} className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary-foreground">Podcast</a>
+              <a href="#ai-agent" onClick={(e) => handleNavClick(e, '#ai-agent')} className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary-foreground">AI Agent</a>
             </>
           )}
         </nav>
         
         <Button asChild>
-          <Link href={isCorporatePage ? '#invitation' : '/corporate'}>
+          <a href={isCorporatePage ? '#invitation' : '/corporate'} onClick={(e) => { if(isCorporatePage) { handleNavClick(e, '#invitation') }}}>
              {isCorporatePage ? 'Invest' : 'Corporate'}
-          </Link>
+          </a>
         </Button>
       </div>
     </header>

@@ -67,7 +67,7 @@ export default function Contact() {
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Full Name</FormLabel>
-                                <FormControl><Input placeholder="B. Marlow" {...field} /></FormControl>
+                                <FormControl><Input placeholder="Your Full Name" {...field} /></FormControl>
                                 <FormMessage />
                             </FormItem>
                         )}
@@ -78,7 +78,7 @@ export default function Contact() {
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Email Address</FormLabel>
-                                <FormControl><Input type="email" placeholder="initiate@domain.com" {...field} /></FormControl>
+                                <FormControl><Input type="email" placeholder="your.email@example.com" {...field} /></FormControl>
                                 <FormMessage />
                             </FormItem>
                         )}

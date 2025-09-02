@@ -8,43 +8,43 @@ import { Button } from '@/components/ui/button';
 
 const actions = {
   marketing: {
-    title: 'Draft a marketing email',
-    result: `Subject: Introducing Nova - The Future of Productivity
+    title: 'Draft broadcast to The Initiates',
+    result: `Subject: Doctrine Update: The Nature of the Agentic Moat
 
-Hi [Contact Name],
+Brothers and Sisters,
 
-Are you tired of juggling multiple apps to get work done? We're excited to introduce Nova, the all-in-one platform that will revolutionize your workflow.
+A clarification on the nature of our work is in order. We do not build walls of code. We cultivate an Intelligence Flywheel.
 
-With Nova, you can...
-[Feature 1], [Feature 2], [Feature 3]
+Every action you take within the OS is a turn of that wheel. Every process automated, every insight generated, refines the collective consciousness of the system.
 
-Ready to supercharge your productivity?
+This is not a product feature. It is a compounding, insurmountable advantage.
 
-Best,
-The Nova Team`,
+Stay vigilant.
+
+-- The Architect`,
   },
   sales: {
-    title: 'Analyze sales data',
+    title: 'Analyze market data',
     result: `[
-  { "quarter": "Q1", "revenue": 1.3, "growth": "15%" },
-  { "quarter": "Q2", "revenue": 1.9, "growth": "46%" },
-  { "quarter": "Q3", "revenue": 2.5, "growth": "31%" },
-  { "quarter": "Q4", "revenue": 4.1, "growth": "64%" }
+  { "sector": "Legacy SaaS", "sentiment": "Fatigued", "vulnerability": "High" },
+  { "sector": "Cloud Infrastructure", "sentiment": "Entrenched", "vulnerability": "Medium" },
+  { "sector": "Creator Economy", "sentiment": "Sovereign-Curious", "vulnerability": "High" },
+  { "sector": "Deep Tech", "sentiment": "Aligned", "vulnerability": "Low" }
 ]
 
-Summary: Strong quarterly growth, Q4 performance exceeded forecast by 20%. Recommend increasing Q1 marketing spend.`,
+Summary: SaaS fatigue is the primary entry vector. The creator economy shows strong ideological alignment. Focus resources accordingly.`,
   },
   schedule: {
-    title: 'Schedule a meeting',
-    result: `Meeting Scheduled!
+    title: 'Schedule Secure Briefing',
+    result: `Secure Briefing Scheduled!
 
-Title: Project Sync with Acme Corp
-Attendees: initiate@aevon.os, team@acme.com
+Title: Project Chimera - Phase II Debrief
+Attendees: initiate@aevon.os, [REDACTED]
 Date: Friday, [Current Date + 3 days]
-Time: 10:00 AM PST
-Location: Google Meet
+Time: 13:00 Zulu
+Location: Encrypted Comms Channel 7
 
-Invite sent.`,
+Invite sent. The key will be transmitted via separate channel.`,
   },
 };
 

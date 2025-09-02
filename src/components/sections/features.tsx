@@ -10,7 +10,7 @@ const features = [
   {
     icon: <Repeat className="w-8 h-8 text-accent" />,
     title: 'The B.E.E.P.™: The End of the Interface',
-    description: "It is not an interface; it is a direct conduit from intention to execution. It is the end of clicking, menus, and searching—a direct line to the will of the machine, making The Silence of True Automation™ manifest. The B.E.E.P.™ is the living, adapting brain of the OS. It observes, learns, and optimizes, constantly evolving to serve your will with greater precision and foresight.",
+    description: "A direct conduit from intention to execution. The B.E.E.P.™ is the living, adapting brain of the OS, observing, learning, and optimizing to serve your will with ever-greater precision.",
   },
   {
     icon: <GitBranch className="w-8 h-8 text-accent" />,
