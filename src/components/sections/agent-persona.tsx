@@ -16,6 +16,24 @@ const formSchema = z.object({
   roleOrTask: z.string().min(10, { message: 'Please describe the role or task in more detail.' }),
 });
 
+const PersonaSkeleton = () => (
+    <div className="mt-12 grid md:grid-cols-3 gap-8">
+        <Card>
+          <CardHeader className="flex-row items-center gap-4 space-y-0"><Skeleton className="h-8 w-8 rounded" /><Skeleton className="h-6 w-24 rounded" /></CardHeader>
+          <CardContent><Skeleton className="h-4 w-full rounded" /></CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex-row items-center gap-4 space-y-0"><Skeleton className="h-8 w-8 rounded" /><Skeleton className="h-6 w-24 rounded" /></CardHeader>
+          <CardContent><Skeleton className="h-4 w-full rounded" /></CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex-row items-center gap-4 space-y-0"><Skeleton className="h-8 w-8 rounded" /><Skeleton className="h-6 w-24 rounded" /></CardHeader>
+          <CardContent><Skeleton className="h-4 w-full rounded" /></CardContent>
+        </Card>
+    </div>
+);
+
+
 export default function AgentPersona() {
   const [persona, setPersona] = useState<GenerateAIAgentPersonaOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -78,22 +96,7 @@ export default function AgentPersona() {
         
         {error && <p className="mt-8 text-center text-destructive">{error}</p>}
 
-        {isLoading && (
-            <div className="mt-12 grid md:grid-cols-3 gap-8">
-                <Card>
-                  <CardHeader className="flex-row items-center gap-4 space-y-0"><Skeleton className="h-8 w-8 rounded" /><Skeleton className="h-6 w-24 rounded" /></CardHeader>
-                  <CardContent><Skeleton className="h-4 w-full rounded" /></CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="flex-row items-center gap-4 space-y-0"><Skeleton className="h-8 w-8 rounded" /><Skeleton className="h-6 w-24 rounded" /></CardHeader>
-                  <CardContent><Skeleton className="h-4 w-full rounded" /></CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="flex-row items-center gap-4 space-y-0"><Skeleton className="h-8 w-8 rounded" /><Skeleton className="h-6 w-24 rounded" /></CardHeader>
-                  <CardContent><Skeleton className="h-4 w-full rounded" /></CardContent>
-                </Card>
-            </div>
-        )}
+        {isLoading && <PersonaSkeleton /> }
 
         {persona && (
           <div className="mt-12">

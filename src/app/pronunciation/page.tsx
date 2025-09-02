@@ -26,42 +26,51 @@ const SectionParagraph = ({ children }: { children: React.ReactNode }) => (
 );
 
 const GovernanceMoatIcon = () => (
-    <svg viewBox="0 0 100 100" className="w-full h-full text-primary" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <style>
-          {`
-            @keyframes pulse {
-              0%, 100% { opacity: 0.7; }
-              50% { opacity: 1; }
-            }
-            .pulse-path {
-              animation: pulse 3s infinite ease-in-out;
-            }
-            .pulse-path:nth-child(2) { animation-delay: 0.5s; }
-            .pulse-path:nth-child(3) { animation-delay: 1s; }
-          `}
-        </style>
-        <path className="pulse-path" d="M20 30H80" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
-        <path className="pulse-path" d="M20 50H80" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
-        <path className="pulse-path" d="M20 70H80" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
-    </svg>
+  <svg viewBox="0 0 100 100" className="w-full h-full text-primary" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <style>
+      {`
+        @keyframes pulse {
+          0%, 100% { opacity: 0.7; transform: scale(1); }
+          50% { opacity: 1; transform: scale(1.05); }
+        }
+        .pulse-path {
+          animation: pulse 3s infinite ease-in-out;
+          transform-origin: center;
+        }
+        .pulse-path:nth-child(2) { animation-delay: 0.5s; }
+        .pulse-path:nth-child(3) { animation-delay: 1s; }
+      `}
+    </style>
+    <path className="pulse-path" d="M20 30H80" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
+    <path className="pulse-path" d="M20 50H80" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
+    <path className="pulse-path" d="M20 70H80" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
 );
 
 const PronunciationGuide = () => {
-    const [audio, setAudio] = useState<{ [key: string]: GenerateTtsOutput & { loading: boolean, playing: boolean } }>({});
+    const [audio, setAudio] = useState<{ [key: string]: { loading: boolean, playing: boolean, data?: GenerateTtsOutput } }>({});
 
     const handlePronounce = async (text: string) => {
+        if (audio[text]?.loading || audio[text]?.playing) {
+          return;
+        }
+
         setAudio(prev => ({ ...prev, [text]: { ...prev[text], loading: true } }));
+        
         try {
             const result = await generateTts(text);
             const audioObj = new Audio(result.media);
+            
+            setAudio(prev => ({ ...prev, [text]: { data: result, loading: false, playing: true } }));
+
             audioObj.onended = () => {
                 setAudio(prev => ({ ...prev, [text]: { ...prev[text], playing: false } }));
             };
-            setAudio(prev => ({ ...prev, [text]: { ...result, loading: false, playing: true } }));
             audioObj.play();
+
         } catch (error) {
             console.error("TTS generation failed", error);
-            setAudio(prev => ({ ...prev, [text]: { ...prev[text], loading: false } }));
+            setAudio(prev => ({ ...prev, [text]: { ...prev[text], loading: false, playing: false } }));
         }
     };
     
@@ -102,60 +111,58 @@ export default function PronunciationPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
       <main className="flex-grow">
-        <div className="bg-background/80">
-            {/* Pronunciation Guide */}
-            <Section id="pronunciation-guide">
-                <SectionTitle>The Codex of Speech</SectionTitle>
-                <SectionParagraph>Our name uses Greek letters to create a unique, futuristic identity. Here is the correct pronunciation.</SectionParagraph>
-                <PronunciationGuide />
-            </Section>
-            
-            {/* The Sigil */}
-            <Section id="sigil" className="border-t border-border/40">
-                <SectionTitle>The Sigil: Deconstructing the ΛΞVON Logo</SectionTitle>
-                <SectionParagraph>
-                    Our logo is not an arbitrary symbol; it is the visual codification of our entire manifesto. We chose the Greek letter Ξ (Xi) for its stark, architectural form—three powerful, horizontal bars that serve as a constant reminder of the three pillars upon which our philosophy is built.
-                </SectionParagraph>
-                <div className="mt-16 max-w-xs mx-auto">
-                    <div className="aspect-square p-8">
-                       <GovernanceMoatIcon />
-                    </div>
+        {/* Pronunciation Guide */}
+        <Section id="pronunciation-guide">
+            <SectionTitle>The Codex of Speech</SectionTitle>
+            <SectionParagraph>Our name uses Greek letters to create a unique, futuristic identity. Here is the correct pronunciation.</SectionParagraph>
+            <PronunciationGuide />
+        </Section>
+        
+        {/* The Sigil */}
+        <Section id="sigil" className="border-t border-border/40">
+            <SectionTitle>The Sigil: Deconstructing the ΛΞVON Logo</SectionTitle>
+            <SectionParagraph>
+                Our logo is not an arbitrary symbol; it is the visual codification of our entire manifesto. We chose the Greek letter Ξ (Xi) for its stark, architectural form—three powerful, horizontal bars that serve as a constant reminder of the three pillars upon which our philosophy is built.
+            </SectionParagraph>
+            <div className="mt-16 max-w-xs mx-auto">
+                <div className="aspect-square p-8">
+                    <GovernanceMoatIcon />
                 </div>
-                <div className="mt-16 space-y-8">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>The Top Bar: The Function (Λ)</CardTitle>
-                            <CardDescription className="text-lg pt-2">
-                               This bar symbolizes pure computation and transformation. It represents the logical, mathematical foundation of our systems—the elegant, efficient function that executes with purpose and clarity. It is the initial spark of creation.
-                            </CardDescription>
-                        </CardHeader>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>The Middle Bar: The Unknown (Ξ)</CardTitle>
-                            <CardDescription className="text-lg pt-2">
-                               This central bar represents the letter itself—the unknown, the layered complexity, and the symmetry found within chaos. It is the core of the mystery we navigate, the complex problems we are built to solve, and the infinite potential that lies within the system.
-                            </dCardDescription>
-                        </CardHeader>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>The Bottom Bar: The Machine (VON)</CardTitle>
-                            <CardDescription className="text-lg pt-2">
-                               This foundational bar grounds our philosophy in the real world. It represents the Von Neumann architecture, the bedrock of all modern computing. It is the machine, the tangible hardware and software that gives form and power to the abstract concepts of the upper bars.
-                            </CardDescription>
-                        </CardHeader>
-                    </Card>
-                </div>
-                 <div className="mt-16 text-center">
-                     <Card className="bg-primary/10 border-primary/40 max-w-3xl mx-auto">
-                         <CardContent className="p-6">
-                            <p className="text-primary-foreground font-semibold text-xl">When you see the Ξ logo, you are seeing the entire ΛΞVON doctrine compressed into a single, unholy sigil. It is a visual spell that invokes the lineage of computing itself, binding philosophy (Lambda), physics (Xi), and computer science (Von Neumann) into one indivisible symbol. It is, quite literally, "The Function, the Unknown, the Machine."</p>
-                         </CardContent>
-                     </Card>
-                 </div>
-            </Section>
-        </div>
+            </div>
+            <div className="mt-16 space-y-8">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>The Top Bar: The Function (Λ)</CardTitle>
+                        <CardDescription className="text-lg pt-2">
+                            This bar symbolizes pure computation and transformation. It represents the logical, mathematical foundation of our systems—the elegant, efficient function that executes with purpose and clarity. It is the initial spark of creation.
+                        </CardDescription>
+                    </CardHeader>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>The Middle Bar: The Unknown (Ξ)</CardTitle>
+                        <CardDescription className="text-lg pt-2">
+                            This central bar represents the letter itself—the unknown, the layered complexity, and the symmetry found within chaos. It is the core of the mystery we navigate, the complex problems we are built to solve, and the infinite potential that lies within the system.
+                        </dCardDescription>
+                    </CardHeader>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>The Bottom Bar: The Machine (VON)</CardTitle>
+                        <CardDescription className="text-lg pt-2">
+                            This foundational bar grounds our philosophy in the real world. It represents the Von Neumann architecture, the bedrock of all modern computing. It is the machine, the tangible hardware and software that gives form and power to the abstract concepts of the upper bars.
+                        </CardDescription>
+                    </CardHeader>
+                </Card>
+            </div>
+             <div className="mt-16 text-center">
+                 <Card className="bg-primary/10 border-primary/40 max-w-3xl mx-auto">
+                     <CardContent className="p-6">
+                        <p className="text-primary-foreground font-semibold text-xl">When you see the Ξ logo, you are seeing the entire ΛΞVON doctrine compressed into a single, unholy sigil. It is a visual spell that invokes the lineage of computing itself, binding philosophy (Lambda), physics (Xi), and computer science (Von Neumann) into one indivisible symbol. It is, quite literally, "The Function, the Unknown, the Machine."</p>
+                     </CardContent>
+                 </Card>
+             </div>
+        </Section>
 
         <Section id="stewardship" className="border-t border-border/40">
             <SectionTitle>The Human Element: A Stewardship, Not a Team</SectionTitle>
