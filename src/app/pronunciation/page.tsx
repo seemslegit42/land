@@ -3,6 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import Header from '@/components/sections/header';
 import Footer from '@/components/sections/footer';
 import { Button } from '@/components/ui/button';
+import { Cpu, Flame, Building, Users } from 'lucide-react';
+import React from 'react';
 
 const Section = ({ id, className, children }: { id: string, className?: string, children: React.ReactNode }) => (
   <section id={id} className={`py-16 sm:py-24 ${className}`}>
@@ -20,48 +22,51 @@ const SectionParagraph = ({ children }: { children: React.ReactNode }) => (
     <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto text-center">{children}</p>
 );
 
+const PronunciationGuide = () => {
+    // This component is being kept simple for now.
+    // In the future, we can add audio playback on click.
+    return (
+        <div className="mt-16 grid md:grid-cols-3 gap-8 text-center">
+            <div>
+                <h3 className="text-5xl font-bold text-primary">Λ</h3>
+                <p className="mt-4 text-2xl font-semibold">Lambda</p>
+                <p className="text-lg text-muted-foreground">"LAM-duh"</p>
+            </div>
+            <div>
+                <h3 className="text-5xl font-bold text-primary">Ξ</h3>
+                <p className="mt-4 text-2xl font-semibold">Xi</p>
+                <p className="text-lg text-muted-foreground">"ZAI"</p>
+            </div>
+            <div>
+                <h3 className="text-5xl font-bold text-primary">VON</h3>
+                <p className="mt-4 text-2xl font-semibold">Von</p>
+                <p className="text-lg text-muted-foreground">"VAWN"</p>
+            </div>
+        </div>
+    );
+}
+
 export default function PronunciationPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
       <main className="flex-grow">
         {/* Pronunciation Guide */}
-        <Section id="pronunciation-guide" className="bg-grid-pattern">
+        <Section id="pronunciation-guide">
             <SectionTitle>The Codex of Speech</SectionTitle>
             <SectionParagraph>Our name uses Greek letters to create a unique, futuristic identity. Here is the correct pronunciation.</SectionParagraph>
-            <div className="mt-16 grid md:grid-cols-3 gap-8 text-center">
-                <div>
-                    <h3 className="text-5xl font-bold text-primary">Λ</h3>
-                    <p className="mt-4 text-2xl font-semibold">Lambda</p>
-                    <p className="text-lg text-muted-foreground">"LAM-duh"</p>
-                </div>
-                <div>
-                    <h3 className="text-5xl font-bold text-primary">Ξ</h3>
-                    <p className="mt-4 text-2xl font-semibold">Xi</p>
-                    <p className="text-lg text-muted-foreground">"ZAI"</p>
-                </div>
-                <div>
-                    <h3 className="text-5xl font-bold text-primary">VON</h3>
-                    <p className="mt-4 text-2xl font-semibold">Von</p>
-                    <p className="text-lg text-muted-foreground">"VAWN"</p>
-                </div>
-            </div>
+            <PronunciationGuide />
         </Section>
         
         {/* The Sigil */}
-        <Section id="sigil" className="bg-background">
+        <Section id="sigil" className="border-t border-border/40">
             <SectionTitle>The Sigil: Deconstructing the ΛΞVON Logo</SectionTitle>
             <SectionParagraph>
                 Our logo is not an arbitrary symbol; it is the visual codification of our entire manifesto. We chose the Greek letter Ξ (Xi) for its stark, architectural form—three powerful, horizontal bars that serve as a constant reminder of the three pillars upon which our philosophy is built.
             </SectionParagraph>
             <div className="mt-16 max-w-sm mx-auto">
-                <div className="aspect-square bg-muted/20 rounded-lg p-8">
-                     {/* Placeholder for a more elaborate visual */}
-                    <svg viewBox="0 0 100 100" className="w-full h-full text-primary" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20 30H80" stroke="currentColor" strokeWidth="4"/>
-                        <path d="M20 50H80" stroke="currentColor" strokeWidth="4"/>
-                        <path d="M20 70H80" stroke="currentColor" strokeWidth="4"/>
-                    </svg>
+                <div className="aspect-square p-8">
+                    <Users className="w-full h-full text-primary" />
                 </div>
             </div>
             <div className="mt-16 space-y-8">
@@ -78,7 +83,7 @@ export default function PronunciationPage() {
                         <CardTitle>The Middle Bar: The Unknown (Ξ)</CardTitle>
                         <CardDescription className="text-lg pt-2">
                            This central bar represents the letter itself—the unknown, the layered complexity, and the symmetry found within chaos. It is the core of the mystery we navigate, the complex problems we are built to solve, and the infinite potential that lies within the system.
-                        </CardDescription>
+                        </dCardDescription>
                     </CardHeader>
                 </Card>
                 <Card>
@@ -97,6 +102,26 @@ export default function PronunciationPage() {
                      </CardContent>
                  </Card>
              </div>
+        </Section>
+
+        <Section id="stewardship" className="border-t border-border/40">
+            <SectionTitle>The Human Element: A Stewardship, Not a Team</SectionTitle>
+             <SectionParagraph>
+                The Autonomous Enterprise is not without human guidance. But it eschews the bloated hierarchies of the past for a new model.
+            </SectionParagraph>
+             <div className="mt-16 max-w-2xl mx-auto">
+                <Card>
+                    <CardHeader>
+                        <div className="flex justify-center mb-4"><Users className="w-12 h-12 text-accent"/></div>
+                        <CardTitle className="text-center">The Hyper-Lean Stewardship</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-lg text-center text-muted-foreground">
+                            A small, elite cadre of multidisciplinary experts whose primary function is not execution but orchestration. They are responsible for high-level goal setting, defining the operational and ethical boundaries for the AI systems, and managing the strategic exceptions that exceed the agents' complexity threshold.
+                        </p>
+                    </CardContent>
+                </Card>
+            </div>
         </Section>
       </main>
       <Footer />
